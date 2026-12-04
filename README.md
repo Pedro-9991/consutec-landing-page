@@ -1,6 +1,6 @@
 # Consutec Contabilidade
 
-Landing page estática para revisão da Consutec, com o catálogo institucional, os canais de contato e a seção Atualidades. HTML, CSS e JavaScript locais. A abertura usa uma composição conceitual criada para o projeto. Os dois arquivos de marca foram fornecidos pelo responsável.
+Landing page estática para revisão da Consutec, com o catálogo institucional, os canais de contato e a seção Atualidades. HTML, CSS e JavaScript locais. A abertura usa vistas do modelo do C fornecido pela Consutec. A imagem conceitual acompanha a seção de BPO Financeiro.
 
 ## Abrir e editar
 
@@ -8,15 +8,15 @@ Abra `dist/index.html` no navegador ou sirva `dist/` em um servidor estático. P
 
 - `dist/index.html` contém os textos, o catálogo, os links comerciais e os artigos.
 - `dist/assets/css/site.css` define cores, espaçamento, tipografia e pontos de quebra.
-- `dist/assets/js/site.js` controla menu móvel, abas de atualidades e a abertura opcional do mapa.
-- `dist/assets/marca/` guarda os originais e as versões dimensionadas para cabeçalho e ícone.
+- `dist/assets/js/site.js` controla menu móvel, abas de atualidades, entradas por rolagem, giro do símbolo e abertura opcional do mapa.
+- `dist/assets/marca/` contém a assinatura, o ícone e as vistas do C. O original em `materiais/marca/textured.glb` tem 17.087.992 bytes, 249.920 triângulos e três texturas. A abertura entrega `c-escultura.webp` (44 KB). O controle de ângulo carrega `c-angulos.webp` (188 KB) na primeira interação. As onze vistas cobrem −42° a +18°. Não há renderização 3D em tempo real.
 - `dist/assets/imagens/` contém a fotografia conceitual gerada em duas resoluções.
 
 Os pedidos de reunião e orçamento abrem o WhatsApp, onde o visitante revisa e envia a mensagem. Para atualizar um número, confira tanto a apresentação quanto os destinos wa.me e tel. O mapa consulta o Google apenas quando o visitante escolhe carregá-lo. A rota está disponível também sem JavaScript.
 
 ## Revisão e publicação
 
-A versão é para aprovação do diretor Francisco Ribamar Alves Coelho. Os resumos de Reforma Tributária e Jornada de Trabalho têm data de consulta e fontes oficiais nos próprios artigos; o diretor deve conferir redação, vigência, eventuais decisões judiciais posteriores e aplicabilidade antes da publicação. Ao atualizar um tema, revisar o resumo e o link e alterar a data da consulta. O projeto inclui as perguntas comerciais como contatos contextualizados. Depoimentos, registro profissional e qualificações exigem verificação prévia.
+A versão é para aprovação do diretor Francisco Ribamar Alves Coelho. Os resumos de Reforma Tributária e Escala 6×1 e jornada têm data de consulta e fontes oficiais nos próprios artigos; o diretor deve conferir redação, vigência, eventuais decisões judiciais posteriores e aplicabilidade antes da publicação. Ao atualizar um tema, revisar o resumo e o link e alterar a data da consulta. O projeto inclui as perguntas comerciais como contatos contextualizados. Depoimentos, registro profissional e qualificações exigem verificação prévia.
 
 Após aprovação, publicar somente o conteúdo de `dist/` na hospedagem estática escolhida. Configurar a URL canônica e a imagem de compartilhamento quando o domínio de produção estiver definido. Confirmar o destino da Área do Cliente legada e eventuais redirecionamentos antes da troca de domínio.
 
@@ -28,3 +28,5 @@ Foram conferidos no navegador o catálogo expansível, a navegação entre abas 
 
 - Receita Federal · Entenda a Reforma Tributária do Consumo. https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/acoes-e-programas/reforma-tributaria-do-consumo/entenda
 - Presidência da República · Emenda Constitucional 141, especialmente art. 6º. https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc141.htm
+- STF · Acompanhamento da ADI 8051. https://portal.stf.jus.br/processos/detalhe.asp?incidente=7759706
+- Ministério da Fazenda · Cronograma de transição. https://www.gov.br/fazenda/pt-br/acesso-a-informacao/acoes-e-programas/reforma-tributaria/perguntas-e-respostas/como-sera-a-transicao-para

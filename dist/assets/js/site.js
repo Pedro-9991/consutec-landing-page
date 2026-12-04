@@ -84,3 +84,52 @@ mapButton.addEventListener('click', () => {
   mapButton.textContent = open ? 'Fechar mapa' : 'Carregar mapa do Google';
   mapButton.setAttribute('aria-expanded', String(open));
 });
+
+
+// A arte estática é suficiente para ler a página. As vistas extras só são
+// baixadas quando o visitante move o controle, inclusive pelo teclado.
+const controls = document.querySelector('.model-controls');
+const angle = controls.querySelector('input');
+const angleLabel = controls.querySelector('output');
+const frame = document.querySelector('.model-frame');
+const poster = document.querySelector('.sculpture img');
+let atlas;
+function showAngle() {
+  const degrees = Number(angle.value);
+  const index = (degrees - Number(angle.min)) / Number(angle.step);
+  angleLabel.textContent = degrees + '°';
+  angle.setAttribute('aria-valuetext', degrees + ' graus');
+  if (!atlas.complete || !atlas.naturalWidth) return;
+  frame.style.backgroundPosition = ((index % 4) * 100 / 3) + '% ' + (Math.floor(index / 4) * 50) + '%';
+  frame.hidden = false;
+  poster.style.visibility = 'hidden';
+}
+controls.hidden = false;
+angle.addEventListener('input', () => {
+  if (!atlas) {
+    atlas = new Image();
+    atlas.onload = () => {
+      frame.style.backgroundImage = 'url("' + atlas.src + '")';
+      showAngle();
+    };
+    atlas.onerror = () => {
+      controls.hidden = true;
+      poster.style.visibility = '';
+      frame.hidden = true;
+    };
+    atlas.src = 'assets/marca/c-angulos.webp';
+  }
+  showAngle();
+});
+
+if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('entered');
+        observer.unobserve(entry.target);
+      }
+    }
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.section-head, .service, .profiles, .faq-list, .bpo-list > div').forEach(element => observer.observe(element));
+}
