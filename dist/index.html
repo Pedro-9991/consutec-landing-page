@@ -11,6 +11,7 @@
     <meta property="og:locale" content="pt_BR">
     <link rel="icon" href="assets/marca/icone.png">
     <link rel="stylesheet" href="assets/css/site.css">
+    <script src="assets/js/model.js" defer></script>
     <script src="assets/js/site.js" defer>
   </script>
 </head>
@@ -33,7 +34,7 @@
         <h1 id="titulo">Contabilidade <em>para empreender.</em>
         </h1>
         <p class="lead">Da abertura da empresa à gestão financeira. Atendimento próximo, presencial em Praia Grande e online em todo o estado de São Paulo.</p>
-        <div class="hero-actions"><a class="btn solid" href="https://wa.me/5513991069017?text=Ol%C3%A1%21%20Gostaria%20de%20conversar%20com%20a%20Consutec%20sobre%20os%20servi%C3%A7os%20de%20contabilidade."><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.8a8.6 8.6 0 0 1-12.7 7.6L3 20.7l1.3-4.6a8.6 8.6 0 1 1 16.2-4.3Z"/><path d="M8.5 7.7c-.7 0-1.2 1-1 1.8.5 2.8 3.8 6.1 6.8 6.3 1 .1 2.1-1 2-1.8l-2.4-1.2-.9 1c-1.4-.5-2.8-1.8-3.6-3.2l.9-1.1-1-1.9Z"/></svg><span>Conversar pelo WhatsApp</span></a><a class="under" href="#servicos">Conheça os serviços</a>
+        <div class="hero-actions"><a class="under" href="#servicos">Conheça os serviços</a>
         </div>
       </div>
       <figure class="hero-art" aria-label="Símbolo tridimensional da Consutec">
@@ -41,13 +42,14 @@
           <div class="dial" aria-hidden="true"></div>
           <div class="sculpture">
             <img src="assets/marca/c-escultura.webp" width="720" height="720" fetchpriority="high" alt="C vermelho envolvendo três colunas ascendentes">
-            <div class="model-frame" hidden aria-hidden="true"></div>
+            <canvas width="384" height="384" aria-hidden="true"></canvas>
           </div>
         </div>
         <figcaption class="model-controls" hidden>
           <label for="angulo">Girar símbolo</label>
-          <input id="angulo" type="range" min="-42" max="18" step="6" value="-18" aria-valuetext="−18 graus">
+          <input id="angulo" type="range" min="-75" max="75" step="1" value="-18" aria-valuetext="−18 graus">
           <output for="angulo" aria-hidden="true">−18°</output>
+          <button type="button">Pausar efeitos</button>
         </figcaption>
       </figure>
     </section>

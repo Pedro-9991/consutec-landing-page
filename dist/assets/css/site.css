@@ -168,8 +168,7 @@ address { font-style: normal; margin: 1rem 0 .75rem; }
   mask-image: radial-gradient(closest-side,transparent 97%,black 97.5%);
 }
 .sculpture { width: 54%; position: relative; z-index: 1; }
-.sculpture img, .model-frame { width: 100%; aspect-ratio: 1; height: auto; }
-.model-frame { position: absolute; inset: 0; background-size: 400% 300%; }
+.sculpture img { width: 100%; aspect-ratio: 1; height: auto; }
 .model-controls { display: flex; align-items: center; gap: 1rem; padding: .65rem 1.25rem; border-top: 1px solid var(--line); background: #ffffffed; }
 .model-controls label, .model-controls output, .timeline dt { font: 600 .81rem/1.4 Consolas, monospace; }
 .model-controls input { flex: 1; min-width: 0; height: 32px; accent-color: var(--accent); cursor: ew-resize; }
@@ -198,7 +197,7 @@ footer { background: white; border-top: 1px solid var(--ink); }
 .foot-brand img { width: 152px; height: auto; mix-blend-mode: multiply; }
 .brand img { mix-blend-mode: multiply; }
 @media (prefers-reduced-motion: no-preference) {
-  .entered, .story[role="tabpanel"]:not([hidden]) { animation: appear .48s ease-out both; }
+  .motion-on .story[role="tabpanel"]:not([hidden]) { animation: appear .48s ease-out both; }
   @keyframes appear { from { opacity: .6; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 }
 @media(max-width: 940px) {
@@ -278,4 +277,61 @@ footer { background: white; border-top: 1px solid var(--ink); }
   .bar .header-cta .ic { display: block; }
   .bar .header-cta span { display: none; }
   .hero-actions { gap: .25rem 1rem; }
+}
+
+/* Luz da marca. Os focos ficam atrás da geometria e fora do texto corrido. */
+.hero-art {
+  border-radius: 2px 2px clamp(20px,4vw,64px) 2px;
+  background: #fbf7f6;
+  border-color: #dfd5d3;
+}
+.model-stage {
+  isolation: isolate;
+  background: linear-gradient(142deg,#fffaf8 8%,#fff1ed 42%,#ebd4ce 100%);
+}
+.model-stage::before, .news::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: -24%;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse at 74% 30%,#ff815fa8 0%,transparent 35%),
+    radial-gradient(ellipse at 28% 72%,#f24a5159 0%,transparent 40%),
+    linear-gradient(135deg,transparent 30%,#fff9f3de 44%,transparent 62%);
+}
+.dial { width: 83%; border-color: #8e43362b; }
+.dial::before { border-color: #964f472d; }
+.dial::after { opacity: .48; }
+.model-stage::after { height: 8%; background: radial-gradient(ellipse,#673a3540,transparent 68%); }
+.sculpture { width: 59%; }
+.sculpture canvas { position: absolute; inset: 0; width: 100%; height: 100%; visibility: hidden; pointer-events: none; }
+.model-controls { border-top-color: #e6d7d4; background: #fff; gap: .8rem; }
+.model-controls button { border: 1px solid #bcb3b1; border-radius: 2rem; font-size: .8rem; padding: .55rem .9rem; min-height: 40px; }
+.hero-actions .under { text-decoration: none; border-bottom: 1px solid currentColor; gap: .7rem; }
+.hero-actions .under::after { content: "↓"; color: var(--accent); font-size: 1.2em; }
+.news { position: relative; isolation: isolate; overflow: clip; background: #faf8f7; }
+.news::before { inset: 0; background: radial-gradient(ellipse at 78% 20%,#ff88624a,transparent 46%),radial-gradient(ellipse at 15% 75%,#ffbab34d,transparent 40%); }
+.motion-on .model-stage::before { animation: studio-light 9s ease-in-out infinite alternate; }
+.motion-on .news::before { animation: news-light 12s ease-in-out infinite alternate; }
+@keyframes studio-light {
+  from { transform: translate(-9%,4%) rotate(-9deg) scale(1); opacity: .68; }
+  to { transform: translate(9%,-5%) rotate(9deg) scale(1.12); opacity: 1; }
+}
+@keyframes news-light {
+  from { transform: translateX(-7%) scale(1.16); opacity: .5; }
+  to { transform: translateX(7%) scale(1.18); opacity: 1; }
+}
+.motion-on .reveal-block { transition: opacity .65s ease, translate .75s cubic-bezier(.2,.72,.22,1); }
+.motion-on .await-entry:not(:focus-within):not(:target) { opacity: 0; translate: 0 25px; }
+.motion-on .service:nth-child(even) { transition-delay: .07s; }
+@media (max-width: 540px) {
+  .sculpture { width: 49%; }
+  .model-controls { flex-wrap: wrap; gap: .35rem .55rem; }
+  .model-controls button { margin-left: auto; }
+  .model-controls output { display: none; }
+}
+@media print {
+  .motion-on .await-entry { opacity: 1 !important; translate: none !important; }
+  .model-controls { display: none; }
 }

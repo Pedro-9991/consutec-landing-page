@@ -86,50 +86,133 @@ mapButton.addEventListener('click', () => {
 });
 
 
-// A arte estática é suficiente para ler a página. As vistas extras só são
-// baixadas quando o visitante move o controle, inclusive pelo teclado.
+const stage = document.querySelector('.model-stage');
+const canvas = stage.querySelector('canvas');
+const poster = stage.querySelector('img');
 const controls = document.querySelector('.model-controls');
 const angle = controls.querySelector('input');
-const angleLabel = controls.querySelector('output');
-const frame = document.querySelector('.model-frame');
-const poster = document.querySelector('.sculpture img');
-let atlas;
-function showAngle() {
-  const degrees = Number(angle.value);
-  const index = (degrees - Number(angle.min)) / Number(angle.step);
-  angleLabel.textContent = degrees + '°';
-  angle.setAttribute('aria-valuetext', degrees + ' graus');
-  if (!atlas.complete || !atlas.naturalWidth) return;
-  frame.style.backgroundPosition = ((index % 4) * 100 / 3) + '% ' + (Math.floor(index / 4) * 50) + '%';
-  frame.hidden = false;
-  poster.style.visibility = 'hidden';
+const toggleMotion = controls.querySelector('button');
+const degrees = controls.querySelector('output');
+const preference = matchMedia('(prefers-reduced-motion: reduce)');
+let automatic = !preference.matches;
+let visible = false;
+let requested = false;
+let drawModel;
+let pending = 0;
+let lastTime = 0;
+let phase = 0;
+let hoverX = 0;
+let hoverY = 0;
+let hovering = false;
+let yaw = -18;
+let pitch = -7;
+let scale = 1;
+
+function schedule() {
+  if (visible && !document.hidden && !pending) pending = requestAnimationFrame(paint);
+}
+function paint(time) {
+  pending = 0;
+  if (!visible || document.hidden) return;
+  const delta = Math.min(60, time - (lastTime || time));
+  lastTime = time;
+  if (automatic) phase += delta / 1800;
+  const targetYaw = Number(angle.value) + (automatic ? 21 * Math.sin(phase) + hoverX * 29 : 0);
+  const targetPitch = -7 + (automatic ? 4 * Math.sin(phase * .67) - hoverY * 13 : 0);
+  const targetScale = automatic && hovering ? .89 : 1;
+  const ease = automatic ? 1 - Math.exp(-Math.max(8,delta)/125) : 1;
+  yaw += (targetYaw - yaw) * ease;
+  pitch += (targetPitch - pitch) * ease;
+  scale += (targetScale - scale) * ease;
+  if (drawModel) {
+    drawModel(yaw,pitch,scale);
+    canvas.style.visibility = 'visible';
+    poster.style.visibility = 'hidden';
+  } else {
+    poster.style.transform = 'perspective(650px) rotateY(' + (yaw+18) + 'deg) rotateX(' + (pitch+7) + 'deg) scale(' + scale + ')';
+  }
+  if (automatic) schedule();
+}
+function requestModel() {
+  if (requested || typeof loadConsutecModel !== 'function') return;
+  requested = true;
+  loadConsutecModel(canvas, renderer => {
+    drawModel = renderer;
+    schedule();
+  }, () => {
+    drawModel = null;
+    canvas.style.visibility = 'hidden';
+    poster.style.visibility = '';
+    schedule();
+  });
+}
+function setMotion(enabled) {
+  automatic = enabled;
+  document.documentElement.classList.toggle('motion-on',enabled);
+  toggleMotion.textContent = enabled ? 'Pausar efeitos' : 'Ativar efeitos';
+  if (enabled && visible && !navigator.connection?.saveData) requestModel();
+  schedule();
 }
 controls.hidden = false;
-angle.addEventListener('input', () => {
-  if (!atlas) {
-    atlas = new Image();
-    atlas.onload = () => {
-      frame.style.backgroundImage = 'url("' + atlas.src + '")';
-      showAngle();
-    };
-    atlas.onerror = () => {
-      controls.hidden = true;
-      poster.style.visibility = '';
-      frame.hidden = true;
-    };
-    atlas.src = 'assets/marca/c-angulos.webp';
+toggleMotion.addEventListener('click', () => {
+  if (automatic) {
+    angle.value = Math.round(yaw);
+    degrees.textContent = angle.value + '°';
+    angle.setAttribute('aria-valuetext',angle.value + ' graus');
+  } else {
+    phase = 0;
   }
-  showAngle();
+  setMotion(!automatic);
 });
+preference.addEventListener('change', () => setMotion(!preference.matches));
+setMotion(automatic);
 
-if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+angle.addEventListener('input', () => {
+  setMotion(false);
+  requestModel();
+  degrees.textContent = angle.value + '°';
+  angle.setAttribute('aria-valuetext',angle.value + ' graus');
+  schedule();
+});
+stage.addEventListener('pointermove', event => {
+  if (!automatic || event.pointerType === 'touch') return;
+  const box = stage.getBoundingClientRect();
+  hoverX = (event.clientX - box.left) / box.width * 2 - 1;
+  hoverY = (event.clientY - box.top) / box.height * 2 - 1;
+  hovering = true;
+});
+stage.addEventListener('pointerleave', () => { hoverX = hoverY = 0; hovering = false; });
+function setVisible(value) {
+  visible = value;
+  lastTime = 0;
+  if (visible && automatic && !navigator.connection?.saveData) requestModel();
+  schedule();
+}
+if ('IntersectionObserver' in window) {
+  new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting)).observe(stage);
+} else {
+  setVisible(true);
+}
+document.addEventListener('visibilitychange', () => { lastTime = 0; schedule(); });
+window.addEventListener('resize',schedule);
+
+// Conteúdo visível por padrão, inclusive sem JS. Somente blocos abaixo
+// da janela aguardam a primeira entrada. O foco sempre revela o bloco.
+if ('IntersectionObserver' in window) {
   const observer = new IntersectionObserver(entries => {
-    for (const entry of entries) {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('entered');
-        observer.unobserve(entry.target);
+    for (const {target,isIntersecting} of entries) {
+      if (isIntersecting) {
+        target.classList.remove('await-entry');
+        observer.unobserve(target);
       }
     }
-  }, { threshold: 0.08 });
-  document.querySelectorAll('.section-head, .service, .profiles, .faq-list, .bpo-list > div').forEach(element => observer.observe(element));
+  }, {rootMargin:'0px 0px -3% 0px'});
+  const blocks = '.facts-grid > div, .section-head, .service, .bpo-grid > div, .about > div, .news .tabs, .faq > div, .contact h2, .channels, .foot';
+  document.querySelectorAll(blocks).forEach(block => {
+    block.classList.add('reveal-block');
+    if (block.getBoundingClientRect().top > innerHeight) {
+      block.classList.add('await-entry');
+      observer.observe(block);
+    }
+  });
 }

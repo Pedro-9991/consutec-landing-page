@@ -1,6 +1,6 @@
 # Consutec Contabilidade
 
-Landing page estática para revisão da Consutec, com o catálogo institucional, os canais de contato e a seção Atualidades. HTML, CSS e JavaScript locais. A abertura usa vistas do modelo do C fornecido pela Consutec. A imagem conceitual acompanha a seção de BPO Financeiro.
+Landing page estática para revisão da Consutec, com o catálogo institucional, os canais de contato e a seção Atualidades. HTML, CSS e JavaScript locais. A abertura usa o modelo do C fornecido pela Consutec. A imagem conceitual acompanha a seção de BPO Financeiro.
 
 ## Abrir e editar
 
@@ -9,7 +9,8 @@ Abra `dist/index.html` no navegador ou sirva `dist/` em um servidor estático. P
 - `dist/index.html` contém os textos, o catálogo, os links comerciais e os artigos.
 - `dist/assets/css/site.css` define cores, espaçamento, tipografia e pontos de quebra.
 - `dist/assets/js/site.js` controla menu móvel, abas de atualidades, entradas por rolagem, giro do símbolo e abertura opcional do mapa.
-- `dist/assets/marca/` contém a assinatura, o ícone e as vistas do C. O original em `materiais/marca/textured.glb` tem 17.087.992 bytes, 249.920 triângulos e três texturas. A abertura entrega `c-escultura.webp` (44 KB). O controle de ângulo carrega `c-angulos.webp` (188 KB) na primeira interação. As onze vistas cobrem −42° a +18°. Não há renderização 3D em tempo real.
+- `dist/assets/js/model.js` desenha o C em WebGL. O modelo original em `materiais/marca/textured.glb` tem 249.920 triângulos e 17,1 MB. A malha compacta em `dist/assets/marca/c-malha.js` preserva o volume e as cores com 13.784 triângulos e 219 KB. Pode ser aberta diretamente do disco.
+- A abertura começa pelo pôster de 44 KB e carrega a malha quando o símbolo está visível. Com economia de dados ou movimento reduzido, a malha só é solicitada por interação. O símbolo reage ao ponteiro e ao controle de ângulo por toque ou teclado. O botão ao lado permite pausar os efeitos. Sem WebGL, a página usa o pôster.
 - `dist/assets/imagens/` contém a fotografia conceitual gerada em duas resoluções.
 
 Os pedidos de reunião e orçamento abrem o WhatsApp, onde o visitante revisa e envia a mensagem. Para atualizar um número, confira tanto a apresentação quanto os destinos wa.me e tel. O mapa consulta o Google apenas quando o visitante escolhe carregá-lo. A rota está disponível também sem JavaScript.
