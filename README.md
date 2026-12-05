@@ -1,6 +1,6 @@
 # Consutec Contabilidade
 
-Landing page estática para revisão da Consutec, com o catálogo institucional, os canais de contato e a seção Atualidades. HTML, CSS e JavaScript locais. A abertura usa o modelo do C fornecido pela Consutec. A imagem conceitual acompanha a seção de BPO Financeiro.
+Landing page estática para revisão da Consutec, com o catálogo institucional, os canais de contato e a seção Atualidades. HTML, CSS e JavaScript locais. A abertura usa o modelo do C fornecido pela Consutec. Na seção de BPO Financeiro, uma pasta sanfonada apresenta as contas a pagar, as contas a receber e o fluxo de caixa.
 
 ## Abrir e editar
 
@@ -11,7 +11,7 @@ Abra `dist/index.html` no navegador ou sirva `dist/` em um servidor estático. P
 - `dist/assets/js/site.js` controla menu móvel, abas de atualidades, entradas por rolagem, giro do símbolo e abertura opcional do mapa.
 - `dist/assets/js/model.js` desenha o C em WebGL. O modelo original em `materiais/marca/textured.glb` tem 249.920 triângulos e 17,1 MB. A malha compacta em `dist/assets/marca/c-malha.js` preserva o volume e as cores com 13.784 triângulos e 219 KB. Pode ser aberta diretamente do disco.
 - A abertura começa pelo pôster de 44 KB e carrega a malha quando o símbolo está visível. Com economia de dados ou movimento reduzido, a malha só é solicitada por interação. O símbolo reage ao ponteiro e ao controle de ângulo por toque ou teclado. O botão ao lado permite pausar os efeitos. Sem WebGL, a página usa o pôster.
-- `dist/assets/imagens/` contém a fotografia conceitual gerada em duas resoluções.
+- A pasta do BPO usa `dist/assets/js/pasta-bpo.js`, `dist/assets/css/pasta-bpo.css` e quatro WebP em `dist/assets/imagens/bpo/`. Os PNG originais ficam em `materiais/bpo/pasta-sanfonada/`. Passe o ponteiro, toque ou use Tab para selecionar uma folha. Escape fecha a pasta. Sem JavaScript, a foto acompanha a lista das três rotinas.
 
 Os pedidos de reunião e orçamento abrem o WhatsApp, onde o visitante revisa e envia a mensagem. Para atualizar um número, confira tanto a apresentação quanto os destinos wa.me e tel. O mapa consulta o Google apenas quando o visitante escolhe carregá-lo. A rota está disponível também sem JavaScript.
 

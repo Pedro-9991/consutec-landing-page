@@ -1,0 +1,71 @@
+/* Mesa de trabalho do BPO */
+.bpo-desk { background: linear-gradient(125deg,#fff 24%,#fbf8f7); }
+.bpo-layout {
+  display: grid;
+  grid-template-columns: minmax(0,.88fr) minmax(0,1.12fr);
+  grid-template-areas: "intro visual" "topics visual" "action visual";
+  gap: 1.35rem clamp(2rem,6vw,6rem);
+  align-items: start;
+}
+.bpo-intro { grid-area: intro; }
+.bpo-intro .kicker { color: var(--accent-ink); }
+.bpo-desk .bpo-intro > p:last-child { margin: 1rem 0 0; max-width: 49ch; }
+.bpo-action { grid-area: action; }
+.bpo-visual {
+  grid-area: visual;
+  align-self: center;
+  background: #fff;
+  border: 1px solid #e2d9d6;
+  border-radius: 3px 3px 28px 3px;
+  overflow: hidden;
+}
+.folder-stage { position: relative; isolation: isolate; overflow: hidden; aspect-ratio: 1010 / 900; }
+.folder-poster { width: 97%; height: 89%; position: absolute; top: 9%; left: 1.5%; object-fit: contain; }
+.folder-rig { position: absolute; inset: 0 auto auto 0; width: 1264px; height: 848px; transform-origin: 0 0; pointer-events: none; }
+.folder-rig::before {
+  content: ""; position: absolute; left: 311px; top: 688px; width: 660px; height: 42px;
+  transform: rotate(-15deg); filter: blur(15px); border-radius: 50%; background: #4a14182b;
+}
+.folder-body { position: absolute; inset: 0; background: url("../imagens/bpo/sanfona.webp") 200px 24px / 980px 800px no-repeat; }
+.folder-body.divider-back { clip-path: polygon(0 250px,335px 248px,349px 259px,716px 196px,723px 166px,838px 149px,845px 179px,887px 164px,1264px 107px,100% 100%,0 100%); }
+.folder-body.divider-mid { clip-path: polygon(0 308px,377px 306px,577px 265px,583px 262px,702px 243px,713px 277px,1007px 221px,1264px 175px,100% 100%,0 100%); }
+.folder-body.divider-front { clip-path: polygon(0 361px,421px 357px,461px 345px,470px 312px,605px 285px,615px 316px,1018px 245px,1057px 279px,1264px 259px,100% 100%,0 100%); }
+.folder-plane { position: absolute; top: 0; left: 0; width: 600px; height: 480px; transform-origin: 0 0; overflow: hidden; }
+.folder-cover {
+  background: #ac372c url("../imagens/bpo/capa.webp") center / 100% 100%;
+  border-radius: 8px 9px 4px 3px; box-shadow: inset 0 -2px 1px #6d191b99, inset 1px 1px 1px #f5a49c;
+}
+.folder-paper {
+  display: block; color: #491c1c; background: #faf9f8 url("../imagens/bpo/papel.webp") center / 100% 100%;
+  box-shadow: inset 0 1px 1px #fff, inset 1px 0 2px #7775;
+}
+.folder-paper span { display: block; margin: 25px 32px 0; font: 600 30px/1.15 var(--sans); letter-spacing: -.03em; }
+.folder-paper span::before { content: ""; display: inline-block; width: 23px; height: 4px; background: var(--accent); vertical-align: middle; margin-right: 12px; }
+.folder-caption {
+  display: flex; align-items: center; justify-content: space-between; gap: .55rem; min-height: 52px;
+  padding: .22rem clamp(.8rem,2vw,1.35rem); border-top: 1px solid #eee5e2; font-size: .85rem; color: var(--muted);
+}
+.folder-close { flex: none; white-space: nowrap; min-height: 44px; padding: .15rem .3rem; border: 0; color: var(--accent-ink); text-decoration: underline; text-underline-offset: .2em; }
+.folder-close:disabled { visibility: hidden; }
+.folder-topics { grid-area: topics; padding: 0; list-style: none; border-bottom: 1px solid var(--line); }
+.folder-topics li { border-top: 1px solid var(--line); }
+.folder-option {
+  width: 100%; display: grid; justify-items: start; gap: .4rem; text-align: start;
+  font: inherit; color: var(--ink); background: transparent; border: 0; padding: .82rem .35rem .9rem;
+  -webkit-tap-highlight-color: transparent;
+}
+button.folder-option:active { background: #e5242109; }
+.folder-topic-name { position: relative; display: inline-block; font: 500 clamp(1.35rem,2.15vw,2rem)/1.12 var(--serif); }
+.folder-topic-name::after {
+  content: ""; position: absolute; bottom: -.18rem; left: 0; width: 100%; height: 2px;
+  transform: scaleX(0); transform-origin: left; background: var(--accent); box-shadow: 0 1px 5px #e5242159;
+}
+.folder-option[aria-pressed="true"] .folder-topic-name { color: var(--accent-ink); }
+.folder-option[aria-pressed="true"] .folder-topic-name::after { transform: scaleX(1); }
+.motion-on .folder-topic-name::after { transition: transform .28s ease-out; }
+.folder-description { font-size: .95rem; color: var(--text); }
+@media(max-width: 760px) {
+  .bpo-layout { grid-template-columns: 1fr; grid-template-areas: "intro" "visual" "topics" "action"; gap: 1rem; }
+  .bpo-visual { justify-self: center; width: min(100%,440px); }
+  .folder-option { min-height: 58px; }
+}
