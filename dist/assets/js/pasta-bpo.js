@@ -78,7 +78,7 @@
   }
   function motionEnabled() { return document.documentElement.classList.contains('motion-on'); }
   function paint(time) {
-    const elapsed = lastPaint ? Math.min(64, time-lastPaint) : 16;
+    const elapsed = lastPaint ? Math.max(0, time-lastPaint) : 16;
     lastPaint = time;
     const animated = motionEnabled() && !document.hidden;
     const ease = animated ? 1 - Math.exp(-elapsed/112) : 1;
@@ -106,6 +106,7 @@
       cancelAnimationFrame(frame);
       paint(performance.now());
     } else if (!frame) {
+      lastPaint = performance.now();
       frame = requestAnimationFrame(paint);
     }
   }

@@ -7,6 +7,12 @@ Registro de continuidade entre modelos (Claude, Codex ou outro). Fica na raiz, f
 - CP4.1 — Foto de repouso e três materiais derivados dos quatro PNG originais.
 - CP4.2 — Capa presa à dobra inferior, divisórias intercaladas com três folhas e troca de assunto por ponteiro, foco ou toque. A seção usa HTML legível e a foto quando o JavaScript ou um material está indisponível.
 
+- CP4.3 — Legenda com altura estável e abertura baseada no tempo decorrido. A seleção mais recente governa a animação mesmo quando há uma virada em andamento. Escape fecha a pasta e devolve o foco ao assunto.
+
+A composição usa os quatro originais de `materiais/bpo/pasta-sanfonada/`. A foto completa é a alternativa estática. `dist/assets/imagens/bpo/` contém quatro WebP, 130.770 bytes ao todo. Os assuntos e descrições ficam em `.bpo-desk`, no HTML. A geometria da capa, das folhas e da dobra está em `dist/assets/js/pasta-bpo.js`. As máscaras das divisórias e o sublinhado ficam em `dist/assets/css/pasta-bpo.css`.
+
+Os testes em Chrome cobriram 320, 375, 768 e 1440 px, mouse, foco, Enter, Espaço, Escape e toque emulado. A troca rápida terminou com uma única seleção e a mesma pose final do modo estático. A pausa geral e a preferência de movimento reduzido aplicaram a seleção imediatamente. A página abriu do disco, da raiz HTTP e do subcaminho do Pages. Também foram testados JavaScript desativado e uma falha de carregamento da folha. Safari e aparelhos físicos ainda não foram verificados.
+
 ## Como retomar
 
 1. Ler `AGENTS.md`, `README.md` e este arquivo.
@@ -37,10 +43,10 @@ Próxima versão da landing estática da Consutec Contabilidade, entregue como P
 | 1 | Abertura: palco branco único, C 3D maior, oscilação ±12–18° em 8–12 s, hover recua e inclina, remover moldura/mostrador/faixa/slider | implementada; oscilação e hover vistos em 1440/768/375; movimento reduzido e sem WebGL pendentes (frente 7) |
 | 2 | Navegação (desktop e celular, foco, Escape, âncoras) + botão "Instagram da Consutec" com brilho sobre roxo | implementada e testada no Chromium (CP2); Firefox/Safari por conferir na frente 7 |
 | 3 | Revelação de textos por rolagem (14–22 px, blur 4–6 px, 450–650 ms, IntersectionObserver, uma vez) | implementada e testada no Chromium (CP3) |
-| 4 | BPO: pasta vermelha em camadas que abre e folheia em 3 estados | implementada; validação em andamento |
-| 5 | Atualidades: chamada editorial curta + `dist/atualidades/reforma-tributaria.html`; manter #atualidades, #reforma, #jornada | por iniciar |
-| 6 | Avaliações (3 trechos literais) + rodapé reorganizado | por iniciar |
-| 7 | Validação 320/375/768/1440, movimento reduzido, sem JS, sem WebGL, rede (sem GLB), capturas, vídeo, PR rascunho | por iniciar |
+| 4 | BPO: pasta vermelha em camadas que abre e folheia em 3 estados | concluída e testada no Chromium |
+| 5 | Atualidades: chamada editorial curta + `dist/atualidades/reforma-tributaria.html`; manter #atualidades, #reforma, #jornada | implementada no PR #4 |
+| 6 | Avaliações (3 trechos literais) + rodapé reorganizado | implementada no PR #4 |
+| 7 | Validação 320/375/768/1440, movimento reduzido, sem JS, sem WebGL, rede (sem GLB), capturas, vídeo, PR rascunho | testes editoriais no PR #4 e testes do BPO no CP4.3 |
 
 ## Ordem planejada
 
@@ -74,7 +80,7 @@ Próxima versão da landing estática da Consutec Contabilidade, entregue como P
 ## Falhas abertas
 
 - Barra utilitária quebra em duas linhas em 320 px (horário). Já existia; não afeta o cabeçalho fixo. Avaliar na frente 6/7.
-- A pasta e o artigo ainda não têm "retorno" ao hash `#reforma`/`#jornada` por página própria (frente 5).
+- O artigo e seu retorno à seção Atualidades estão no PR #4.
 
 ## Checkpoints
 
@@ -85,4 +91,4 @@ Próxima versão da landing estática da Consutec Contabilidade, entregue como P
 
 ## Próxima ação
 
-Validar as três rotinas no celular e no desktop, trocas rápidas, teclado, movimento reduzido, pausa geral e os caminhos de hospedagem. O trabalho editorial está no PR #4.
+O CP4 está pronto na branch `feat/cp4-pasta-bpo`. Na integração com `feat/consutec-editorial` (PR #4), preservar as duas folhas de estilo em sequência, o script da pasta e a seção `.bpo-desk`, junto com o artigo e os demais ajustes editoriais. Conferir os registros das duas branches ao conciliar este HANDOFF. A publicação da `main` é uma etapa separada.
