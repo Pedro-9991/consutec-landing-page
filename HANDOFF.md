@@ -31,7 +31,7 @@ Próxima versão da landing estática da Consutec Contabilidade, entregue como P
 | 0 | Leitura, branch, prévia da base | concluída |
 | 1 | Abertura: palco branco único, C 3D maior, oscilação ±12–18° em 8–12 s, hover recua e inclina, remover moldura/mostrador/faixa/slider | implementada; oscilação e hover vistos em 1440/768/375; movimento reduzido e sem WebGL pendentes (frente 7) |
 | 2 | Navegação (desktop e celular, foco, Escape, âncoras) + botão "Instagram da Consutec" com brilho sobre roxo | implementada e testada no Chromium (CP2); Firefox/Safari por conferir na frente 7 |
-| 3 | Revelação de textos por rolagem (14–22 px, blur 4–6 px, 450–650 ms, IntersectionObserver, uma vez) | por iniciar |
+| 3 | Revelação de textos por rolagem (14–22 px, blur 4–6 px, 450–650 ms, IntersectionObserver, uma vez) | implementada e testada no Chromium (CP3) |
 | 4 | BPO: pasta vermelha em camadas que abre e folheia em 3 estados | por iniciar |
 | 5 | Atualidades: chamada editorial curta + `dist/atualidades/reforma-tributaria.html`; manter #atualidades, #reforma, #jornada | por iniciar |
 | 6 | Avaliações (3 trechos literais) + rodapé reorganizado | por iniciar |
@@ -61,8 +61,10 @@ Próxima versão da landing estática da Consutec Contabilidade, entregue como P
 - **Ordem DOM** do cabeçalho: marca → botão Menu → navegação → WhatsApp. O botão Menu tem rótulo visível ("Menu", ícone troca para X). No celular, com JS, a navegação é um painel absoluto sob o cabeçalho (não altera `--header-h`).
 - **Rótulos do WhatsApp**: "Falar com a equipe" a partir de 1000 px; "WhatsApp" de 420 a 999 px; só ícone abaixo de 420 px. O `aria-label` "Falar com a equipe pelo WhatsApp" contém os rótulos visíveis.
 - **Menu**: Escape fecha e devolve o foco ao botão; fecha ao escolher link, clicar fora, tirar o foco do cabeçalho e ao voltar ao desktop (> 760 px).
-- **Instagram**: `.insta-btn` sob "Conheça os serviços", mesmo destino e mesmo ícone do rodapé. Base `#43187f`; `::before` ilumina o fundo e `::after` (multiply) tinge ícone e letras com lilás, magenta e coral; passa em 7 s, com repouso. Pior contraste do texto no ciclo: 5,28:1 (hover: 4,9:1), calculado em `contraste_insta` (parâmetros no CSS) e conferido em quadros no navegador. Sem `.motion-on` (movimento reduzido, pausa geral, sem JS) o brilho fica fora do botão e sobra o roxo liso.
+- **Instagram**: `.insta-btn` sob "Conheça os serviços", mesmo destino e mesmo ícone do rodapé. Base `#43187f`; `::before` ilumina o fundo e `::after` (multiply) tinge ícone e letras com lilás, magenta e coral; passa em 7 s, com repouso. Pior contraste do texto no ciclo: 5,28:1 (hover: 4,9:1), calculado por script local (as paradas de cor estão no CSS) e conferido em quadros no navegador. Sem `.motion-on` (movimento reduzido, pausa geral, sem JS) o brilho fica fora do botão e sobra o roxo liso.
 - **Branch extra no remoto**: `redesign/experiencia-consutec` (c0e43a2) é uma linha anterior e divergente da `main` (não tem pages.yml nem HANDOFF). Não foi usada. Cabe ao proprietário decidir se a apaga.
+
+- **Revelação por rolagem** (frente 3): `site.js` (bloco final) marca com `.rv` os textos que começam abaixo da primeira tela (lista `SELECTORS`; novos itens entram por seletor ou `data-reveal`; `.hero` e `.story` ficam de fora). Valores: 18 px, blur 5 px, opacidade/filtro 550 ms e subida 620 ms, escalonamento de 70 ms (máx. 3 passos) entre vizinhos que entram juntos. Sem filtro em seções inteiras; a classe sai ao fim (≈800 ms), sem filtro residual. O foco (`focusin`) revela sem espera; `:focus-within` também. Só vale com `.motion-on` (sem JS, movimento reduzido ou pausa geral = tudo visível). Itens contidos em outro item não animam sozinhos.
 
 ## Falhas abertas
 
@@ -74,7 +76,8 @@ Próxima versão da landing estática da Consutec Contabilidade, entregue como P
 - **CP0** — Branch `v0/landing-v2-composicao` criada a partir de `main` (372d509). Prévia da base no ar (serviço `site`, porta 8000).
 - **CP1** — Frente 1: palco único, sem moldura/mostrador/slider; C oscila e responde ao ponteiro.
 - **CP2** — Frente 2 completa: botão Instagram + cabeçalho fixo e menu acessível (branch `feat/consutec-v2-retomada`, partindo da `main` em bb853af). Testado em 320/375/768/1440 px (sem overflow; menu em uma linha em 768; âncoras abaixo do cabeçalho; Enter/Tab/Escape e foco), sem JS, movimento reduzido e pausa geral.
+- **CP3** — Frente 3: revelação de textos por rolagem (granular, uma vez, com foco e âncora revelando de imediato). Testada em 1440 e 375 px, âncora direta, salto de rolagem, tabulação rápida (60 Tab), movimento reduzido, pausa geral e sem JS.
 
 ## Próxima ação
 
-Frente 3 (CP3) em `dist/assets/js/site.js` (bloco final "Entradas por rolagem") e `site.css` (seção "Entradas por rolagem"): trocar o efeito atual (opacidade + 25 px, só em blocos) por revelação de títulos, subtítulos e grupos curtos com subida de 14–22 px, blur de 4–6 px e 450–650 ms, escalonada entre vizinhos, IntersectionObserver, uma vez por visita, sem filtro em seções inteiras. O texto inicial da página aparece de imediato. Pronto quando: tabulação rápida e âncora abaixo da dobra não deixam texto invisível; com JS bloqueado ou movimento reduzido tudo fica visível e nítido; sem overflow.
+Frente 4 (CP4): pasta BPO em camadas. Arquivos: `dist/index.html` (seção `.bpo`), `site.css` (seção "BPO Financeiro"), `site.js` (novo bloco) e `dist/assets/imagens/` (camadas derivadas de `hero.webp`/`hero-small.webp`, com a foto como alternativa). Pronto quando: "Contas a pagar", "Contas a receber" e "Fluxo de caixa" movem a pasta entre três folhas por mouse, foco, toque e teclado; troca rápida termina no estado mais recente; linha vermelha se desenha sob o item; altura estável; movimento reduzido mantém seleção clara por texto e destaque estático; sem dados inventados.

@@ -218,9 +218,11 @@ footer { background: var(--white); border-top: 1px solid var(--ink); }
 .foot small { color: var(--muted); }
 
 /* Entradas por rolagem */
-.motion-on .reveal-block { transition: opacity .65s ease, translate .75s cubic-bezier(.2, .72, .22, 1); }
-.motion-on .await-entry:not(:focus-within):not(:target) { opacity: 0; translate: 0 25px; }
-.motion-on .service:nth-child(even) { transition-delay: .07s; }
+/* O JS marca com .rv só os textos que começam abaixo da primeira tela. A classe é removida
+   depois da entrada, então nada fica com filtro ou transição residual. Sem JS, com movimento
+   reduzido ou com a pausa geral (sem .motion-on) tudo fica visível e nítido. */
+.motion-on .rv { opacity: 0; translate: 0 18px; filter: blur(5px); transition: opacity .55s ease var(--rv-delay, 0ms), translate .62s cubic-bezier(.2, .72, .22, 1) var(--rv-delay, 0ms), filter .55s ease var(--rv-delay, 0ms); }
+.motion-on .rv.is-in, .motion-on .rv:focus-within { opacity: 1; translate: 0 0; filter: blur(0); }
 @media (prefers-reduced-motion: no-preference) {
   .btn, .service, .tabs a { transition: background-color .15s, border-color .15s; }
   .motion-on .story[role="tabpanel"]:not([hidden]) { animation: appear .48s ease-out both; }
@@ -299,6 +301,6 @@ footer { background: var(--white); border-top: 1px solid var(--ink); }
   .header-cta { padding-inline: .6rem; }
 }
 @media print {
-  .motion-on .await-entry { opacity: 1 !important; translate: none !important; }
+  .motion-on .rv { opacity: 1 !important; translate: none !important; filter: none !important; }
   .motion-toggle, .stage-light { display: none; }
 }

@@ -238,23 +238,50 @@ if (stage) {
 
 applyMotion();
 
-// Conteúdo visível por padrão, inclusive sem JS. Somente blocos abaixo
-// da janela aguardam a primeira entrada. O foco sempre revela o bloco.
+// Revelação por rolagem: títulos, subtítulos e grupos curtos de texto sobem, perdem o blur e
+// ganham opacidade uma única vez. O conteúdo é visível por padrão (sem JS, sem IntersectionObserver,
+// movimento reduzido ou pausa geral). Só recebem a classe .rv os itens que começam abaixo da
+// primeira tela, então o texto inicial aparece de imediato. Foco e âncoras revelam sem espera.
+// Para incluir um item novo, acrescente o seletor abaixo ou o atributo data-reveal.
 if ('IntersectionObserver' in window) {
+  const SELECTORS = [
+    'main > section:not(.hero) .kicker', 'main > section:not(.hero) h2', '.section-head > p', 'h3',
+    '.service', '.bpo p:not(.kicker)', '.bpo .btn', '.bpo-feature', '.about h2 + p', '.director',
+    '.profiles', '.news .tabs', '.faq-list details', '.contact-buttons', '.channels li', '.address',
+    'footer .foot', '[data-reveal]',
+  ].join(',');
+  const STEP = 70;          // ms entre vizinhos que entram juntos
+  const MAX_STEPS = 3;      // no máximo 210 ms de espera
+  const SETTLE = 800;       // duração da transição + folga, em ms
+  const found = [...document.querySelectorAll(SELECTORS)].filter(el => !el.closest('.hero, .story'));
+  // Um grupo revela como um bloco só: ignora itens contidos em outro item.
+  const items = found.filter(el => !found.some(other => other !== el && other.contains(el)));
+
+  const reveal = (el, delay) => {
+    if (!el.classList.contains('rv')) return;
+    observer.unobserve(el);
+    el.style.setProperty('--rv-delay', delay + 'ms');
+    el.classList.add('is-in');
+    setTimeout(() => {
+      el.classList.remove('rv', 'is-in');
+      el.style.removeProperty('--rv-delay');
+    }, delay + SETTLE);
+  };
   const observer = new IntersectionObserver(entries => {
-    for (const {target, isIntersecting} of entries) {
-      if (isIntersecting) {
-        target.classList.remove('await-entry');
-        observer.unobserve(target);
-      }
-    }
-  }, {rootMargin: '0px 0px -3% 0px'});
-  const blocks = '.section-head, .service, .bpo-grid > div, .about > div, .news .tabs, .faq > div, .contact h2, .channels, .foot';
-  document.querySelectorAll(blocks).forEach(block => {
-    block.classList.add('reveal-block');
-    if (block.getBoundingClientRect().top > innerHeight) {
-      block.classList.add('await-entry');
-      observer.observe(block);
-    }
+    entries
+      .filter(entry => entry.isIntersecting)
+      .map(entry => entry.target)
+      .sort((a, b) => (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1))
+      .forEach((el, index) => reveal(el, Math.min(index, MAX_STEPS) * STEP));
+  }, {rootMargin: '0px 0px -4% 0px'});
+
+  for (const el of items) {
+    if (el.getBoundingClientRect().top < innerHeight) continue;
+    el.classList.add('rv');
+    observer.observe(el);
+  }
+  // Tabulação rápida: o item que recebe o foco aparece sem esperar a rolagem.
+  document.addEventListener('focusin', event => {
+    for (let el = event.target.closest('.rv'); el; el = el.parentElement?.closest('.rv')) reveal(el, 0);
   });
 }
