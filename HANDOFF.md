@@ -5,7 +5,7 @@ Registro de continuidade entre modelos (Claude, Codex ou outro). Fica na raiz, f
 ## Como retomar
 
 1. Ler `AGENTS.md`, `README.md` e este arquivo.
-2. Conferir `git branch --show-current` (esperado: `feat/consutec-v2-retomada`; a `v0/landing-v2-composicao` original foi integrada à `main` pelo PR #2 e apagada), `git log --oneline -15` e `git diff main...HEAD --stat`.
+2. Conferir `git branch --show-current` (esperado: `feat/consutec-editorial`; `feat/consutec-v2-retomada` já foi integrada no PR #3 e `feat/cp4-pasta-bpo` ficou reservada para o BPO), `git log --oneline -15` e `git diff main...HEAD --stat`.
 3. Se o código estiver à frente do último checkpoint abaixo, reconciliar este registro antes de continuar.
 4. Executar a "Próxima ação" registrada no fim do arquivo.
 
@@ -32,14 +32,14 @@ Próxima versão da landing estática da Consutec Contabilidade, entregue como P
 | 1 | Abertura: palco branco único, C 3D maior, oscilação ±12–18° em 8–12 s, hover recua e inclina, remover moldura/mostrador/faixa/slider | implementada; oscilação e hover vistos em 1440/768/375; movimento reduzido e sem WebGL pendentes (frente 7) |
 | 2 | Navegação (desktop e celular, foco, Escape, âncoras) + botão "Instagram da Consutec" com brilho sobre roxo | implementada e testada no Chromium (CP2); Firefox/Safari por conferir na frente 7 |
 | 3 | Revelação de textos por rolagem (14–22 px, blur 4–6 px, 450–650 ms, IntersectionObserver, uma vez) | implementada e testada no Chromium (CP3) |
-| 4 | BPO: pasta vermelha em camadas que abre e folheia em 3 estados | por iniciar |
-| 5 | Atualidades: chamada editorial curta + `dist/atualidades/reforma-tributaria.html`; manter #atualidades, #reforma, #jornada | por iniciar |
-| 6 | Avaliações (3 trechos literais) + rodapé reorganizado | por iniciar |
-| 7 | Validação 320/375/768/1440, movimento reduzido, sem JS, sem WebGL, rede (sem GLB), capturas, vídeo, PR rascunho | por iniciar |
+| 4 | BPO: pasta vermelha em camadas que abre e folheia em 3 estados | adiada a pedido do proprietário, para depois das demais frentes |
+| 5 | Atualidades: chamada editorial curta + `dist/atualidades/reforma-tributaria.html`; manter #atualidades, #reforma, #jornada | implementada e testada (CP5); revisão técnica do diretor pendente |
+| 6 | Avaliações (3 trechos literais) + rodapé reorganizado | implementada e testada (CP6); revisão editorial antes de publicar |
+| 7 | Validação 320/375/768/1440, movimento reduzido, sem JS, sem WebGL, rede (sem GLB), capturas, vídeo, PR rascunho | prévia atual verificada no Chromium; validar o CP4 quando for retomado |
 
 ## Ordem planejada
 
-0 → 1 → 2 → 3 → 4 → 5 → 6 → 7. Um commit pequeno por frente, com este arquivo atualizado no mesmo commit.
+O proprietário pediu executar 5 → 6 → 7 após o CP3 e retomar o CP4 por último, com revisão própria. Ao voltar à pasta, parta da base mais recente ou incorpore este PR à branch do BPO antes de editar.
 
 ## Prévia e testes
 
@@ -68,8 +68,8 @@ Próxima versão da landing estática da Consutec Contabilidade, entregue como P
 
 ## Falhas abertas
 
-- Barra utilitária quebra em duas linhas em 320 px (horário). Já existia; não afeta o cabeçalho fixo. Avaliar na frente 6/7.
-- A pasta e o artigo ainda não têm "retorno" ao hash `#reforma`/`#jornada` por página própria (frente 5).
+- Barra utilitária a 320 px recebeu espaçamento compacto.
+- Revisão técnica do artigo e revisão editorial dos depoimentos pelo proprietário/diretor antes da publicação. Firefox e Safari não foram executados nesta sessão.
 
 ## Checkpoints
 
@@ -78,6 +78,10 @@ Próxima versão da landing estática da Consutec Contabilidade, entregue como P
 - **CP2** — Frente 2 completa: botão Instagram + cabeçalho fixo e menu acessível (branch `feat/consutec-v2-retomada`, partindo da `main` em bb853af). Testado em 320/375/768/1440 px (sem overflow; menu em uma linha em 768; âncoras abaixo do cabeçalho; Enter/Tab/Escape e foco), sem JS, movimento reduzido e pausa geral.
 - **CP3** — Frente 3: revelação de textos por rolagem (granular, uma vez, com foco e âncora revelando de imediato). Testada em 1440 e 375 px, âncora direta, salto de rolagem, tabulação rápida (60 Tab), movimento reduzido, pausa geral e sem JS.
 
-## Próxima ação
+- **CP5** — A landing abre um artigo estático de Reforma Tributária com índice, cronograma e fontes (consulta em 05/12/2026). Os painéis `#reforma` e `#jornada` continuam navegáveis por teclado e URL. O artigo volta a Atualidades e mantém o contato contextual.
+- **CP6** — Três trechos de avaliações da captura fornecida pelo proprietário, sem nomes, média ou contagem. Rodapé reorganizado com assinatura, navegação e Instagram. Na abertura, Instagram e serviços ficam lado a lado; nas larguras compactas, o botão exibe “Instagram”.
+- **CP7 da prévia atual** — Chromium com 320/375/768/1440 px. Conferidos navegação por teclado, alinhamento das ações, acesso direto a `#jornada`, ida e volta do artigo, mapa simulado após ação, carregamento dos recursos, leitura sem JS, movimento reduzido e pôster sem WebGL. Verificados `file://`, servidor HTTP e subcaminho. A abertura não baixou o GLB. Revisão do CP4 é uma etapa posterior.
 
-Frente 4 (CP4): pasta BPO em camadas. Arquivos: `dist/index.html` (seção `.bpo`), `site.css` (seção "BPO Financeiro"), `site.js` (novo bloco) e `dist/assets/imagens/` (camadas derivadas de `hero.webp`/`hero-small.webp`, com a foto como alternativa). Pronto quando: "Contas a pagar", "Contas a receber" e "Fluxo de caixa" movem a pasta entre três folhas por mouse, foco, toque e teclado; troca rápida termina no estado mais recente; linha vermelha se desenha sob o item; altura estável; movimento reduzido mantém seleção clara por texto e destaque estático; sem dados inventados.
+## Retomada da pasta BPO
+
+Quando o proprietário pedir, retome o CP4 e seus incrementos em um PR próprio. Os pontos de entrada são `.bpo` em `dist/index.html`, a seção BPO de `site.css` e as fotografias `hero.webp` e `hero-small.webp`. Primeiro valide base, capa, pivô e fallback. Depois sincronize os três assuntos, a folha e o sublinhado por mouse, teclado e toque. Teste mudança de seleção no meio da virada, pausa, movimento reduzido, altura estável e leitura sem JS. Registre cada incremento no HANDOFF antes de começar o seguinte.
