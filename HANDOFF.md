@@ -29,7 +29,7 @@ Próxima versão da landing estática da Consutec Contabilidade, entregue como P
 | # | Frente | Estado |
 |---|--------|--------|
 | 0 | Leitura, branch, prévia da base | concluída |
-| 1 | Abertura: palco branco único, C 3D maior, oscilação ±12–18° em 8–12 s, hover recua e inclina, remover moldura/mostrador/faixa/slider | por iniciar |
+| 1 | Abertura: palco branco único, C 3D maior, oscilação ±12–18° em 8–12 s, hover recua e inclina, remover moldura/mostrador/faixa/slider | implementada; oscilação e hover vistos em 1440/768/375; movimento reduzido e sem WebGL pendentes (frente 7) |
 | 2 | Navegação (desktop e celular, foco, Escape, âncoras) + botão "Instagram da Consutec" com brilho sobre roxo | por iniciar |
 | 3 | Revelação de textos por rolagem (14–22 px, blur 4–6 px, 450–650 ms, IntersectionObserver, uma vez) | por iniciar |
 | 4 | BPO: pasta vermelha em camadas que abre e folheia em 3 estados | por iniciar |
@@ -49,7 +49,13 @@ Próxima versão da landing estática da Consutec Contabilidade, entregue como P
 
 ## Decisões
 
-- (registrar aqui)
+- **site.css reescrito** (frente 1): a base tinha várias camadas de sobrescrita no fim do arquivo. Consolidado por seção, mesmos seletores das seções ainda não redesenhadas.
+- **Abertura** (`.hero`, `.hero-stage` em `index.html`; `stage` em `site.js`): oscilação senoidal de ±15° em torno de −4°, ciclo de 10 s (`PERIOD`, `AMPLITUDE`, `BASE_YAW`). A fase inicial reproduz a pose do pôster (−18°) para a troca pôster→canvas não saltar. Hover só dentro de `.sculpture`: amplitude cai 55 %, escala recua 5,5 %, inclina até 15° na direção do cursor; tudo suavizado por exponencial, então a saída retoma sem salto. Toque é ignorado (rolagem nativa, `touch-action: pan-y`).
+- **Luz vermelha**: gradiente radial `closest-side` que chega a 0 antes da borda da caixa, sem retângulo. Anima só com `.motion-on` e `.in-view`.
+- **Pausa geral**: botão "Pausar animações" na barra utilitária (fora da marca). Preferência em `sessionStorage` (`consutec-pausa`). Oculto quando o sistema pede movimento reduzido.
+- **Movimento reduzido / economia de dados**: a malha não é pedida; fica o pôster estático. Sem WebGL ou erro de carga: `onFallback` mantém o pôster.
+- **Fatos 2008 / +300**: mantidos (levantamento, item 25), mas como linha de texto discreta sob a abertura, sem números grandes.
+- **model.js**: iluminação passou para o fragment shader (difusa + especular curto + contorno quente); a luz acompanha levemente o ponteiro. Canvas até 1600 px.
 
 ## Falhas abertas
 
@@ -58,7 +64,8 @@ Próxima versão da landing estática da Consutec Contabilidade, entregue como P
 ## Checkpoints
 
 - **CP0** — Branch `v0/landing-v2-composicao` criada a partir de `main` (372d509). Prévia da base no ar (serviço `site`, porta 8000).
+- **CP1** — Frente 1: palco único, sem moldura/mostrador/slider; C oscila e responde ao ponteiro.
 
 ## Próxima ação
 
-Abrir a base em 1440 px e 375 px, registrar vazios acidentais e iniciar a frente 1 (abertura) em `dist/index.html`, `dist/assets/css/site.css` e `dist/assets/js/site.js`. Pronto quando: sem moldura/slider, C oscilando sozinho, pôster sem WebGL, sem erros no console.
+Frente 2 em `dist/index.html` (cabeçalho), `site.css` (seção Cabeçalho) e `site.js` (Menu): cabeçalho fixo, ordem DOM marca → botão de menu → nav → WhatsApp, rótulos responsivos do WhatsApp, foco/Escape/seleção, `--header-h` medido para não cobrir âncoras; botão "Instagram da Consutec" sob "Conheça os serviços". Pronto quando: 768 px sem quebra de linha no menu, âncoras visíveis abaixo do cabeçalho, brilho do Instagram com contraste ≥ 4,5:1.
