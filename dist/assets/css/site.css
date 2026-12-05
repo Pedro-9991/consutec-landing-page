@@ -11,7 +11,9 @@
   --line: #dddddd;
   --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
   --sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --header-h: 76px;
+  --bar-h: 76px;
+  /* Altura real do cabeçalho: site.js a substitui pela medida; este valor serve sem JS. */
+  --header-h: calc(var(--bar-h) + 1px);
   font-family: var(--sans);
   color: var(--ink);
   background: var(--white);
@@ -55,20 +57,28 @@ img { max-width: 100%; display: block; }
 .motion-toggle.is-paused .i-play { display: inline; }
 
 /* Cabeçalho */
-.mast { position: relative; z-index: 20; background: var(--white); border-bottom: 1px solid var(--line); }
-.bar { display: flex; align-items: center; min-height: var(--header-h); gap: clamp(1rem, 2.4vw, 2.4rem); }
+/* Fixo ao rolar. Ordem no DOM: marca, acionador do menu, navegação, WhatsApp.
+   --header-h (medida por site.js) alimenta scroll-padding-top, então as âncoras
+   ficam abaixo do cabeçalho. O painel do menu móvel é absoluto e não altera essa altura. */
+.mast { position: sticky; top: 0; z-index: 30; background: var(--white); border-bottom: 1px solid var(--line); }
+.bar { display: flex; align-items: center; min-height: var(--bar-h); gap: clamp(.9rem, 2.4vw, 2.4rem); }
 .brand { display: block; margin-right: auto; flex-shrink: 0; }
 .brand img { width: 132px; height: auto; mix-blend-mode: multiply; }
-nav { display: flex; gap: clamp(.9rem, 2.1vw, 2.3rem); }
-nav a, .btn, .topic-contact { text-decoration: none; }
-nav a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); font-size: .93rem; font-weight: 550; }
+#mainnav { display: flex; gap: clamp(.9rem, 2.1vw, 2.3rem); }
+#mainnav a, .btn, .topic-contact { text-decoration: none; }
+#mainnav a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); font-size: .93rem; font-weight: 550; white-space: nowrap; }
+#mainnav a:hover { color: var(--accent-ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .35em; }
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: .6rem; padding: .85rem 1.2rem; border: 1px solid transparent; border-radius: 100px; font-weight: 600; font-size: .94rem; line-height: 1.3; text-align: center; min-height: 46px; width: fit-content; }
 .solid, .white { background: var(--accent); color: var(--white); }
 .solid:hover, .white:hover { background: var(--accent-ink); color: var(--white); }
 .header-cta, .outline { border-color: #bdbdbd; color: var(--accent-ink); }
-.header-cta { padding: .65rem .95rem; }
+.header-cta { padding: .65rem .95rem; white-space: nowrap; }
 .header-cta:hover, .outline:hover { background: var(--surface); border-color: var(--accent); }
-.nav-toggle { display: none; align-items: center; justify-content: center; border: 1px solid var(--line); border-radius: 4px; min-width: 44px; min-height: 44px; }
+.cta-short { display: none; }
+.nav-toggle { display: none; align-items: center; justify-content: center; gap: .45rem; padding: 0 .85rem; border: 1px solid var(--line); border-radius: 100px; min-width: 44px; min-height: 44px; font-size: .9rem; font-weight: 600; line-height: 1; }
+.nav-toggle .ic-close, .nav-toggle[aria-expanded="true"] .ic-open { display: none; }
+.nav-toggle[aria-expanded="true"] .ic-close { display: block; }
+.nav-toggle[aria-expanded="true"] { border-color: var(--ink); }
 
 /* Abertura: título, texto e símbolo dividem a mesma superfície branca. */
 .hero { position: relative; overflow-x: clip; }
@@ -80,6 +90,19 @@ h1 em { display: block; letter-spacing: -.06em; }
 .hero-actions { display: flex; flex-direction: column; align-items: flex-start; gap: .7rem; margin-top: 1.6rem; }
 .hero-actions .under { gap: .7rem; text-decoration: none; border-bottom: 1px solid currentColor; }
 .hero-actions .under::after { content: "↓"; color: var(--accent); font-size: 1.15em; }
+
+/* Instagram: base roxa com um reflexo lilás, magenta e coral que percorre ícone e letras.
+   ::before ilumina o fundo; ::after (multiply) tinge o ícone e o texto brancos. O contraste
+   do texto no pior ponto do ciclo é 5,3:1 (conferido por cálculo e no navegador). Em repouso,
+   com movimento reduzido ou pausa geral, o brilho fica fora do botão: roxo estático. */
+.insta-btn { --violet: #43187f; position: relative; isolation: isolate; overflow: hidden; display: inline-flex; align-items: center; gap: .65rem; min-height: 46px; padding: .7rem 1.3rem .7rem 1.05rem; border-radius: 100px; background: var(--violet); color: var(--white); font-weight: 600; font-size: .94rem; line-height: 1.3; text-decoration: none; }
+.insta-btn:hover { --violet: #4f2194; color: var(--white); }
+.insta-btn > * { position: relative; z-index: 1; }
+.insta-btn::before, .insta-btn::after { content: ""; position: absolute; inset: 0; pointer-events: none; background-repeat: no-repeat; background-size: 300% 100%; background-position: 0% 0; }
+.insta-btn::before { z-index: 0; background-image: linear-gradient(100deg, transparent 36%, rgb(154 108 240 / .5) 41%, rgb(208 58 166 / .5) 50%, rgb(240 100 76 / .45) 59%, transparent 64%); }
+.insta-btn::after { z-index: 2; mix-blend-mode: multiply; background-image: linear-gradient(100deg, transparent 36%, #e4d4ff 41%, #ffc4ea 50%, #ffc8b4 59%, transparent 64%); }
+@keyframes insta-sheen { 0%, 14% { background-position: 100% 0; } 74%, 100% { background-position: 0% 0; } }
+.motion-on .insta-btn::before, .motion-on .insta-btn::after { animation: insta-sheen 7s ease-in-out infinite; }
 .hero-stage { position: relative; justify-self: end; width: min(100%, 640px); aspect-ratio: 1; }
 .stage-light { position: absolute; inset: -16%; pointer-events: none; translate: calc(var(--sway, 0) * -2.5%) 0; background: radial-gradient(closest-side, rgb(229 36 33 / .15), rgb(229 36 33 / .09) 26%, rgb(229 36 33 / .045) 48%, rgb(229 36 33 / .016) 70%, rgb(229 36 33 / .004) 86%, rgb(229 36 33 / 0) 100%); }
 .sculpture { position: relative; z-index: 1; width: 100%; height: 100%; touch-action: pan-y; }
@@ -219,18 +242,29 @@ footer { background: var(--white); border-top: 1px solid var(--ink); }
   .hero-copy { padding-bottom: 0; }
   .hero-stage { justify-self: center; width: min(100%, 440px); margin: -1.25rem 0 0; }
 }
+@media (max-width: 999px) {
+  .cta-long { display: none; }
+  .cta-short { display: inline; }
+}
 @media (max-width: 760px) {
-  :root { --header-h: 64px; }
+  :root { --bar-h: 64px; }
   .wrap { width: min(100% - 2.5rem, 620px); }
   .utility { font-size: .74rem; }
   .utility-place { display: none !important; }
-  .bar { flex-wrap: wrap; column-gap: .55rem; }
+  .bar { gap: .5rem; }
   .brand img { width: 108px; }
-  .header-cta { font-size: .85rem; min-height: 44px; }
-  .bar nav { order: 4; width: 100%; justify-content: space-between; flex-wrap: wrap; gap: 0 .65rem; }
+  .header-cta { font-size: .88rem; min-height: 44px; padding: .55rem .85rem; }
+  /* Com JS, a navegação vira um painel sob o cabeçalho (altura do cabeçalho intacta). */
   .js .nav-toggle { display: inline-flex; }
-  .js #mainnav:not(.open) { display: none; }
-  .js #mainnav.open { display: grid; gap: 0; border-top: 1px solid var(--line); padding-block: .4rem; }
+  .js #mainnav { display: none; position: absolute; top: 100%; left: 0; right: 0; padding: .15rem 1.25rem .6rem; background: var(--white); border-bottom: 1px solid var(--ink); box-shadow: 0 22px 30px -22px rgb(17 17 17 / .35); }
+  .js #mainnav.open { display: grid; }
+  .js #mainnav a { min-height: 52px; font-size: 1.05rem; border-top: 1px solid var(--line); }
+  .js #mainnav a:first-child { border-top: 0; }
+  /* Sem JS: navegação em linha própria e cabeçalho sem fixação. */
+  :root:not(.js) .mast { position: static; }
+  :root:not(.js) .bar { flex-wrap: wrap; padding-block: .3rem; }
+  :root:not(.js) #mainnav { width: 100%; justify-content: space-between; flex-wrap: wrap; gap: 0 .65rem; }
+  :root:not(.js) { scroll-padding-top: 8px; }
   h1 { font-size: clamp(2.7rem, 11.5vw, 4.4rem); }
   .lead { margin-top: 1rem; }
   .hero-actions { margin-top: 1.2rem; gap: .35rem; }
@@ -250,13 +284,15 @@ footer { background: var(--white); border-top: 1px solid var(--ink); }
   .plus { grid-column: 3; }
   .tabs a { font-size: .9rem; padding: .65rem .7rem; }
   .tabs a .ic { width: 1rem; }
-  .bar .header-cta { min-width: 44px; padding: .65rem; }
-  .bar .header-cta span { display: none; }
   .motion-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .motion-toggle { min-width: 32px; justify-content: center; }
 }
 @media (max-width: 420px) {
   .timeline > div { grid-template-columns: 1fr; gap: .3rem; }
+}
+@media (max-width: 419px) {
+  .cta-short { display: none; }
+  .header-cta { min-width: 44px; padding: .65rem; }
 }
 @media (max-width: 355px) {
   .brand img { width: 94px; }

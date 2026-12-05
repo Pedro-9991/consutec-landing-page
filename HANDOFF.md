@@ -5,7 +5,7 @@ Registro de continuidade entre modelos (Claude, Codex ou outro). Fica na raiz, f
 ## Como retomar
 
 1. Ler `AGENTS.md`, `README.md` e este arquivo.
-2. Conferir `git branch --show-current` (esperado: `v0/landing-v2-composicao`), `git log --oneline -15` e `git diff main...HEAD --stat`.
+2. Conferir `git branch --show-current` (esperado: `feat/consutec-v2-retomada`; a `v0/landing-v2-composicao` original foi integrada à `main` pelo PR #2 e apagada), `git log --oneline -15` e `git diff main...HEAD --stat`.
 3. Se o código estiver à frente do último checkpoint abaixo, reconciliar este registro antes de continuar.
 4. Executar a "Próxima ação" registrada no fim do arquivo.
 
@@ -30,7 +30,7 @@ Próxima versão da landing estática da Consutec Contabilidade, entregue como P
 |---|--------|--------|
 | 0 | Leitura, branch, prévia da base | concluída |
 | 1 | Abertura: palco branco único, C 3D maior, oscilação ±12–18° em 8–12 s, hover recua e inclina, remover moldura/mostrador/faixa/slider | implementada; oscilação e hover vistos em 1440/768/375; movimento reduzido e sem WebGL pendentes (frente 7) |
-| 2 | Navegação (desktop e celular, foco, Escape, âncoras) + botão "Instagram da Consutec" com brilho sobre roxo | por iniciar |
+| 2 | Navegação (desktop e celular, foco, Escape, âncoras) + botão "Instagram da Consutec" com brilho sobre roxo | implementada e testada no Chromium (CP2); Firefox/Safari por conferir na frente 7 |
 | 3 | Revelação de textos por rolagem (14–22 px, blur 4–6 px, 450–650 ms, IntersectionObserver, uma vez) | por iniciar |
 | 4 | BPO: pasta vermelha em camadas que abre e folheia em 3 estados | por iniciar |
 | 5 | Atualidades: chamada editorial curta + `dist/atualidades/reforma-tributaria.html`; manter #atualidades, #reforma, #jornada | por iniciar |
@@ -57,15 +57,24 @@ Próxima versão da landing estática da Consutec Contabilidade, entregue como P
 - **Fatos 2008 / +300**: mantidos (levantamento, item 25), mas como linha de texto discreta sob a abertura, sem números grandes.
 - **model.js**: iluminação passou para o fragment shader (difusa + especular curto + contorno quente); a luz acompanha levemente o ponteiro. Canvas até 1600 px.
 
+- **Cabeçalho fixo** (frente 2): `.mast` é `position: sticky` (a barra utilitária rola e some). `--bar-h` (76 px; 64 px até 760 px) define a altura mínima da barra; `--header-h` é a altura real medida por `site.js` (ResizeObserver) e alimenta `scroll-padding-top`. Duas variáveis para evitar laço (min-height = medida + borda). Sem JS, até 760 px o cabeçalho deixa de ser fixo e a navegação ocupa uma linha própria.
+- **Ordem DOM** do cabeçalho: marca → botão Menu → navegação → WhatsApp. O botão Menu tem rótulo visível ("Menu", ícone troca para X). No celular, com JS, a navegação é um painel absoluto sob o cabeçalho (não altera `--header-h`).
+- **Rótulos do WhatsApp**: "Falar com a equipe" a partir de 1000 px; "WhatsApp" de 420 a 999 px; só ícone abaixo de 420 px. O `aria-label` "Falar com a equipe pelo WhatsApp" contém os rótulos visíveis.
+- **Menu**: Escape fecha e devolve o foco ao botão; fecha ao escolher link, clicar fora, tirar o foco do cabeçalho e ao voltar ao desktop (> 760 px).
+- **Instagram**: `.insta-btn` sob "Conheça os serviços", mesmo destino e mesmo ícone do rodapé. Base `#43187f`; `::before` ilumina o fundo e `::after` (multiply) tinge ícone e letras com lilás, magenta e coral; passa em 7 s, com repouso. Pior contraste do texto no ciclo: 5,28:1 (hover: 4,9:1), calculado em `contraste_insta` (parâmetros no CSS) e conferido em quadros no navegador. Sem `.motion-on` (movimento reduzido, pausa geral, sem JS) o brilho fica fora do botão e sobra o roxo liso.
+- **Branch extra no remoto**: `redesign/experiencia-consutec` (c0e43a2) é uma linha anterior e divergente da `main` (não tem pages.yml nem HANDOFF). Não foi usada. Cabe ao proprietário decidir se a apaga.
+
 ## Falhas abertas
 
-- (nenhuma ainda)
+- Barra utilitária quebra em duas linhas em 320 px (horário). Já existia; não afeta o cabeçalho fixo. Avaliar na frente 6/7.
+- A pasta e o artigo ainda não têm "retorno" ao hash `#reforma`/`#jornada` por página própria (frente 5).
 
 ## Checkpoints
 
 - **CP0** — Branch `v0/landing-v2-composicao` criada a partir de `main` (372d509). Prévia da base no ar (serviço `site`, porta 8000).
 - **CP1** — Frente 1: palco único, sem moldura/mostrador/slider; C oscila e responde ao ponteiro.
+- **CP2** — Frente 2 completa: botão Instagram + cabeçalho fixo e menu acessível (branch `feat/consutec-v2-retomada`, partindo da `main` em bb853af). Testado em 320/375/768/1440 px (sem overflow; menu em uma linha em 768; âncoras abaixo do cabeçalho; Enter/Tab/Escape e foco), sem JS, movimento reduzido e pausa geral.
 
 ## Próxima ação
 
-Frente 2 em `dist/index.html` (cabeçalho), `site.css` (seção Cabeçalho) e `site.js` (Menu): cabeçalho fixo, ordem DOM marca → botão de menu → nav → WhatsApp, rótulos responsivos do WhatsApp, foco/Escape/seleção, `--header-h` medido para não cobrir âncoras; botão "Instagram da Consutec" sob "Conheça os serviços". Pronto quando: 768 px sem quebra de linha no menu, âncoras visíveis abaixo do cabeçalho, brilho do Instagram com contraste ≥ 4,5:1.
+Frente 3 (CP3) em `dist/assets/js/site.js` (bloco final "Entradas por rolagem") e `site.css` (seção "Entradas por rolagem"): trocar o efeito atual (opacidade + 25 px, só em blocos) por revelação de títulos, subtítulos e grupos curtos com subida de 14–22 px, blur de 4–6 px e 450–650 ms, escalonada entre vizinhos, IntersectionObserver, uma vez por visita, sem filtro em seções inteiras. O texto inicial da página aparece de imediato. Pronto quando: tabulação rápida e âncora abaixo da dobra não deixam texto invisível; com JS bloqueado ou movimento reduzido tudo fica visível e nítido; sem overflow.

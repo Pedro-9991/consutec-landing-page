@@ -36,22 +36,35 @@ function watchInView(element, callback, options) {
   }, options).observe(element);
 }
 
-// Menu
+// Cabeçalho fixo: a altura real alimenta --header-h, que o CSS usa em scroll-padding-top
+// para que as âncoras parem abaixo dele. O painel do menu é absoluto e não muda essa altura.
+const mast = document.querySelector('.mast');
+const syncHeaderHeight = () => root.style.setProperty('--header-h', mast.getBoundingClientRect().height + 'px');
+syncHeaderHeight();
+if ('ResizeObserver' in window) new ResizeObserver(syncHeaderHeight).observe(mast);
+else addEventListener('resize', syncHeaderHeight);
+
+// Menu móvel: abre pelo botão; fecha com Escape (foco volta ao botão), ao escolher um
+// link, ao clicar fora, ao levar o foco para fora do cabeçalho ou ao voltar ao desktop.
 const menuButton = document.querySelector('.nav-toggle');
 const mainNav = document.querySelector('#mainnav');
+const isOpen = () => mainNav.classList.contains('open');
 function setMenu(open) {
   mainNav.classList.toggle('open', open);
   menuButton.setAttribute('aria-expanded', String(open));
 }
-menuButton.addEventListener('click', () => setMenu(!mainNav.classList.contains('open')));
+menuButton.addEventListener('click', () => setMenu(!isOpen()));
 document.addEventListener('click', event => {
-  if (!event.target.closest('.bar') || event.target.closest('#mainnav a')) setMenu(false);
+  if (isOpen() && (!event.target.closest('.mast') || event.target.closest('#mainnav a'))) setMenu(false);
 });
 document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && mainNav.classList.contains('open')) {
+  if (event.key === 'Escape' && isOpen()) {
     setMenu(false);
     menuButton.focus();
   }
+});
+mast.addEventListener('focusout', event => {
+  if (isOpen() && event.relatedTarget && !mast.contains(event.relatedTarget)) setMenu(false);
 });
 window.matchMedia('(max-width: 760px)').addEventListener('change', () => setMenu(false));
 
