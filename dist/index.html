@@ -11,9 +11,11 @@
     <meta property="og:locale" content="pt_BR">
     <link rel="icon" href="assets/marca/icone.png">
     <link rel="stylesheet" href="assets/css/site.css">
+    <link rel="stylesheet" href="assets/css/pasta-bpo.css">
     <script src="assets/js/model.js" defer></script>
     <script src="assets/js/site.js" defer>
   </script>
+  <script src="assets/js/pasta-bpo.js" defer></script>
 </head>
 <body id="inicio">
   <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -141,31 +143,28 @@
         </details>
       </div>
     </section>
-    <section class="bpo">
-      <div class="wrap bpo-grid">
-        <div>
-          <p class="kicker line light">BPO Financeiro</p>
-          <h2>Seu financeiro,<br><em>em dia.</em>
-          </h2>
-          <p>Contas a pagar, valores a receber e fluxo de caixa acompanhados pela equipe da Consutec. Para empresas que querem organizar a gestão na plataforma Conta Azul, também oferecemos implantação e acompanhamento.</p><a class="btn white" href="https://wa.me/5513991069017?text=Ol%C3%A1%21%20Gostaria%20de%20entender%20como%20funciona%20o%20BPO%20Financeiro."><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.8a8.6 8.6 0 0 1-12.7 7.6L3 20.7l1.3-4.6a8.6 8.6 0 1 1 16.2-4.3Z"/><path d="M8.5 7.7c-.7 0-1.2 1-1 1.8.5 2.8 3.8 6.1 6.8 6.3 1 .1 2.1-1 2-1.8l-2.4-1.2-.9 1c-1.4-.5-2.8-1.8-3.6-3.2l.9-1.1-1-1.9Z"/></svg><span>Conversar sobre BPO</span></a>
+    <section class="bpo bpo-desk" aria-labelledby="bpo-title">
+      <div class="wrap bpo-layout">
+        <div class="bpo-intro">
+          <p class="kicker line">BPO Financeiro</p>
+          <h2 id="bpo-title">Seu financeiro,<br><em>em dia.</em></h2>
+          <p>A Consutec acompanha as contas e o caixa da sua empresa. Para quem usa o Conta Azul, a equipe também oferece implantação e acompanhamento da plataforma.</p>
         </div>
-        <div class="bpo-feature">
-          <img src="assets/imagens/hero-small.webp" width="680" height="510" loading="lazy" alt="">
-          <dl class="bpo-list">
-          <div>
-            <dt>Contas a pagar</dt>
-            <dd>Organização dos compromissos da empresa.</dd>
+        <figure class="bpo-visual">
+          <div class="folder-stage">
+            <img class="folder-poster" src="assets/imagens/bpo/pasta-completa.webp" width="850" height="694" loading="lazy" alt="Pasta sanfonada vermelha com três folhas organizadas entre as divisórias.">
           </div>
-          <div>
-            <dt>Contas a receber</dt>
-            <dd>Acompanhamento das entradas previstas.</dd>
-          </div>
-          <div>
-            <dt>Fluxo de caixa</dt>
-            <dd>Visão das movimentações do dia a dia.</dd>
-          </div>
-          </dl>
-        </div>
+          <figcaption class="folder-caption">
+            <span class="folder-caption-text">Rotinas financeiras da empresa.</span>
+            <button class="folder-close" type="button" disabled>Fechar pasta</button>
+          </figcaption>
+        </figure>
+        <ul class="folder-topics" aria-label="Rotinas do BPO financeiro">
+          <li><span class="folder-option"><span class="folder-topic-name">Contas a pagar</span><span class="folder-description">Organize os vencimentos e acompanhe os compromissos da empresa.</span></span></li>
+          <li><span class="folder-option"><span class="folder-topic-name">Contas a receber</span><span class="folder-description">Confira as entradas previstas e acompanhe o que já foi recebido.</span></span></li>
+          <li><span class="folder-option"><span class="folder-topic-name">Fluxo de caixa</span><span class="folder-description">Veja como entradas e saídas se distribuem ao longo do tempo.</span></span></li>
+        </ul>
+        <div class="bpo-action"><a class="btn white" href="https://wa.me/5513991069017?text=Ol%C3%A1%21%20Gostaria%20de%20entender%20como%20funciona%20o%20BPO%20Financeiro."><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.8a8.6 8.6 0 0 1-12.7 7.6L3 20.7l1.3-4.6a8.6 8.6 0 1 1 16.2-4.3Z"/><path d="M8.5 7.7c-.7 0-1.2 1-1 1.8.5 2.8 3.8 6.1 6.8 6.3 1 .1 2.1-1 2-1.8l-2.4-1.2-.9 1c-1.4-.5-2.8-1.8-3.6-3.2l.9-1.1-1-1.9Z"/></svg><span>Conversar sobre BPO</span></a></div>
       </div>
     </section>
     <section class="wrap section about" id="escritorio">

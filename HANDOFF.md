@@ -4,12 +4,13 @@ Registro de continuidade entre modelos (Claude, Codex ou outro). Fica na raiz, f
 
 ## Pasta BPO · CP4
 
-- CP4.1 — Composição estática, sanfona sem a capa duplicada e texturas de capa e papel preparadas a partir dos quatro originais. Próximo passo: registrar as camadas pela dobra inferior e testar a abertura.
+- CP4.1 — Foto de repouso e três materiais derivados dos quatro PNG originais.
+- CP4.2 — Capa presa à dobra inferior, divisórias intercaladas com três folhas e troca de assunto por ponteiro, foco ou toque. A seção usa HTML legível e a foto quando o JavaScript ou um material está indisponível.
 
 ## Como retomar
 
 1. Ler `AGENTS.md`, `README.md` e este arquivo.
-2. Conferir `git branch --show-current` (esperado: `feat/consutec-v2-retomada`; a `v0/landing-v2-composicao` original foi integrada à `main` pelo PR #2 e apagada), `git log --oneline -15` e `git diff main...HEAD --stat`.
+2. Conferir `git branch --show-current` (branch do CP4 `feat/cp4-pasta-bpo`), `git log --oneline -15` e `git diff main...HEAD --stat`.
 3. Se o código estiver à frente do último checkpoint abaixo, reconciliar este registro antes de continuar.
 4. Executar a "Próxima ação" registrada no fim do arquivo.
 
@@ -36,7 +37,7 @@ Próxima versão da landing estática da Consutec Contabilidade, entregue como P
 | 1 | Abertura: palco branco único, C 3D maior, oscilação ±12–18° em 8–12 s, hover recua e inclina, remover moldura/mostrador/faixa/slider | implementada; oscilação e hover vistos em 1440/768/375; movimento reduzido e sem WebGL pendentes (frente 7) |
 | 2 | Navegação (desktop e celular, foco, Escape, âncoras) + botão "Instagram da Consutec" com brilho sobre roxo | implementada e testada no Chromium (CP2); Firefox/Safari por conferir na frente 7 |
 | 3 | Revelação de textos por rolagem (14–22 px, blur 4–6 px, 450–650 ms, IntersectionObserver, uma vez) | implementada e testada no Chromium (CP3) |
-| 4 | BPO: pasta vermelha em camadas que abre e folheia em 3 estados | por iniciar |
+| 4 | BPO: pasta vermelha em camadas que abre e folheia em 3 estados | implementada; validação em andamento |
 | 5 | Atualidades: chamada editorial curta + `dist/atualidades/reforma-tributaria.html`; manter #atualidades, #reforma, #jornada | por iniciar |
 | 6 | Avaliações (3 trechos literais) + rodapé reorganizado | por iniciar |
 | 7 | Validação 320/375/768/1440, movimento reduzido, sem JS, sem WebGL, rede (sem GLB), capturas, vídeo, PR rascunho | por iniciar |
@@ -84,4 +85,4 @@ Próxima versão da landing estática da Consutec Contabilidade, entregue como P
 
 ## Próxima ação
 
-Frente 4 (CP4): pasta BPO em camadas. Arquivos: `dist/index.html` (seção `.bpo`), `site.css` (seção "BPO Financeiro"), `site.js` (novo bloco) e `dist/assets/imagens/` (camadas derivadas de `hero.webp`/`hero-small.webp`, com a foto como alternativa). Pronto quando: "Contas a pagar", "Contas a receber" e "Fluxo de caixa" movem a pasta entre três folhas por mouse, foco, toque e teclado; troca rápida termina no estado mais recente; linha vermelha se desenha sob o item; altura estável; movimento reduzido mantém seleção clara por texto e destaque estático; sem dados inventados.
+Validar as três rotinas no celular e no desktop, trocas rápidas, teclado, movimento reduzido, pausa geral e os caminhos de hospedagem. O trabalho editorial está no PR #4.
