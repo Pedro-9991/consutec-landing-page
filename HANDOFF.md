@@ -2,6 +2,10 @@
 
 Registro de continuidade entre modelos (Claude, Codex ou outro). Fica na raiz, fora de `dist/`.
 
+## Pasta BPO · CP4
+
+- CP4.1 — Composição estática, sanfona sem a capa duplicada e texturas de capa e papel preparadas a partir dos quatro originais. Próximo passo: registrar as camadas pela dobra inferior e testar a abertura.
+
 ## Como retomar
 
 1. Ler `AGENTS.md`, `README.md` e este arquivo.
