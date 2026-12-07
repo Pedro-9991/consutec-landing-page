@@ -11,11 +11,17 @@ O roteiro vigente é [Acabamento da landing page](referencias/acabamento/PROMPT-
 | Base e materiais | Concluída | Capturas iniciais em `referencias/acabamento/evidencias/00-base/` e ferramentas de teste em `ferramentas/` |
 | Cabeçalho e rodapé | Concluída | WhatsApp único no topo; rodapé preto com navegação, canais, endereço, `assinatura-rodape.webp` e `.foot-end` sem linha; evidências em `01-cabecalho-rodape/` |
 | Primeira dobra | Concluída | Serifada média nos links `.under`/equivalentes, Instagram branco com contorno roxo e gradiente interno nos caracteres/SVG, e três faixas empilhadas; evidências em `02-primeira-dobra/` |
-| Formulário BPO | Em andamento | Interface e transporte testados separadamente, com destino verificado |
-| Qualidade do C | A implementar | Comparação visual e técnica na mesma pose |
+| Formulário BPO | Interface pronta; transporte validado com receptor simulado | Falta definir o endpoint público (ex.: Formspree) confirmado para `consuteccontabilidade@hotmail.com` e validar recebimento real; evidências em `03-formulario-bpo/` |
+| Qualidade do C | Em andamento | Comparação visual e técnica na mesma pose |
 | Aceite da landing | Pendente | Prévia final, testes, recebimento na caixa e revisão empresarial |
 
 ### Registro do acabamento
+
+- **CP-A3 · Formulário de contato do BPO**:
+  - **Feito (interface)**: substituído o botão anterior em `.bpo-action` por formulário curto integrado ao final da seção (`action action` em desktop, sem comprimir nem deslocar `.bpo-visual` ao trocar de folha), com rótulos persistentes (`Nome`, `E-mail para retorno`, `Assunto` com as 5 opções pedidas, `Dúvida (opcional)` limitada a 400 caracteres e sugestão pela folha ativa sem sobrescrever escolha manual), campo honeypot `_gotcha`, explicação sucinta do uso dos dados, validação associada aos controles (`aria-invalid` + `#err-bpo-*`), bloqueio de reenvio duplicado, preservação dos dados em erro e caminho direto real por `mailto:consuteccontabilidade@hotmail.com` (com dados preenchidos) e WhatsApp quando não há endpoint ativo ou sem JavaScript. Nenhum endpoint fictício ou envio para a própria página foi deixado em `dist/`.
+  - **Teste (interface e transporte simulado separadamente)**: `node ferramentas/testar-formulario.mjs` validou: (1) interface — estabilidade de largura/posição da pasta ao trocar folhas, sugestão de assunto sem sobrescrever escolha manual, foco e mensagens de erro associadas, ausência de POST sem endpoint e modo sem JS; (2) transporte simulado via `/__receptor-simulado` em `ferramentas/servidor.mjs` — `200 OK`, bloqueio de clique duplo em resposta lenta (`1,5 s`), preservação da mensagem em `422` e `429` e falha de rede, além de envio HTML nativo (`POST`) sem JS. Capturas em `referencias/acabamento/evidencias/03-formulario-bpo/` e conferência geral em `node ferramentas/verificar.mjs`.
+  - **Configuração pendente para recebimento real**: definir `action` e `data-endpoint` em `<form class="bpo-form">` (`dist/index.html`) com a URL pública do formulário (ex.: Formspree) confirmada na caixa `consuteccontabilidade@hotmail.com`, ativar proteção antispam no provedor e realizar um envio identificado de teste com confirmação de recebimento pela equipe.
+  - **Próxima ação**: executar a Frente 4 (diagnóstico geométrico/visual e refino do C em 3D comparando na mesma pose com `materiais/marca/Consutec_simbolo.webp`).
 
 - **CP-A2 · Primeira dobra (tipografia de links, Instagram e três faixas)**:
   - **Feito**: aplicada a serifada média (`var(--serif)`, peso `500`) aos links `.under` (“Conheça os serviços”, “Voltar ao início”, “Ver avaliações no Google”, “Traçar rota”, “Voltar a Atualidades”) e equivalentes (`.svc-body a`, `.topic-contact`, `.foot-route`), separando o símbolo de seta do sublinhado. Reformulado `.insta-btn` para fundo branco estável com contorno roxo contínuo (`rgba(67, 24, 127, .42)`) e gradiente animado estritamente dentro dos caracteres (`background-clip: text` com fallback sólido) e do traço SVG (`<linearGradient>` com `stop-color`), fechando o ciclo em `#43187f` (contraste mínimo `6,04:1` sobre branco) e congelando em roxo estático na pausa, movimento reduzido e sem JS. Transformado `.hero-facts` em faixa vertical única com três painéis empilhados em desktop e celular (branco `#ffffff`, vermelho `#d11e1b` com contraste `5,36:1`, preto `#111111`), na redação exata solicitada.
@@ -129,4 +135,4 @@ As frentes editoriais 5–7 e a pasta do CP4 compõem a base de acabamento. As d
 
 ## Próxima ação
 
-Executar a Frente 3 (formulário de contato do BPO Financeiro em `.bpo-action`, interface e transporte testados separadamente) do [roteiro do Opus](referencias/acabamento/PROMPT-OPUS.md), validar no Chrome e registrar o checkpoint.
+Executar a Frente 4 (diagnóstico e refino visual do C em 3D em `dist/assets/js/model.js` e/ou malha compacta a partir de `materiais/marca/textured.glb`, com comparativo antes/depois na mesma pose) do [roteiro do Opus](referencias/acabamento/PROMPT-OPUS.md).

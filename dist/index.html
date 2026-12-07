@@ -16,6 +16,7 @@
     <script src="assets/js/site.js" defer>
   </script>
   <script src="assets/js/pasta-bpo.js" defer></script>
+  <script src="assets/js/bpo-form.js" defer></script>
 </head>
 <body id="inicio">
   <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -162,7 +163,55 @@
           <li><span class="folder-option"><span class="folder-topic-name">Contas a receber</span><span class="folder-description">Confira as entradas previstas e acompanhe o que já foi recebido.</span></span></li>
           <li><span class="folder-option"><span class="folder-topic-name">Fluxo de caixa</span><span class="folder-description">Veja como entradas e saídas se distribuem ao longo do tempo.</span></span></li>
         </ul>
-        <div class="bpo-action"><a class="btn white" href="https://wa.me/5513991069017?text=Ol%C3%A1%21%20Gostaria%20de%20entender%20como%20funciona%20o%20BPO%20Financeiro."><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.8a8.6 8.6 0 0 1-12.7 7.6L3 20.7l1.3-4.6a8.6 8.6 0 1 1 16.2-4.3Z"/><path d="M8.5 7.7c-.7 0-1.2 1-1 1.8.5 2.8 3.8 6.1 6.8 6.3 1 .1 2.1-1 2-1.8l-2.4-1.2-.9 1c-1.4-.5-2.8-1.8-3.6-3.2l.9-1.1-1-1.9Z"/></svg><span>Conversar sobre BPO</span></a></div>
+        <div class="bpo-action" id="bpo-contato">
+          <div class="bpo-form-head">
+            <h3>Consultar sobre BPO</h3>
+            <p>A equipe da Consutec usará seu nome, e-mail e mensagem apenas para responder a este contato.</p>
+            <p class="bpo-alt-contact">Canal direto por e-mail: <a class="under bpo-mailto" href="mailto:consuteccontabilidade@hotmail.com?subject=Consulta%20sobre%20BPO%20Financeiro">consuteccontabilidade@hotmail.com</a></p>
+          </div>
+          <form class="bpo-form" data-endpoint="" novalidate>
+            <input type="hidden" name="_subject" value="Consulta sobre BPO Financeiro — Consutec">
+            <input type="text" name="_gotcha" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <div class="bpo-fields">
+              <div class="field">
+                <label for="bpo-nome">Nome</label>
+                <input id="bpo-nome" name="nome" type="text" autocomplete="name" required maxlength="80" aria-describedby="err-bpo-nome">
+                <span class="field-error" id="err-bpo-nome" aria-live="polite"></span>
+              </div>
+              <div class="field">
+                <label for="bpo-email">E-mail para retorno</label>
+                <input id="bpo-email" name="email" type="email" autocomplete="email" required maxlength="120" aria-describedby="err-bpo-email">
+                <span class="field-error" id="err-bpo-email" aria-live="polite"></span>
+              </div>
+              <div class="field field-full">
+                <label for="bpo-assunto">Assunto</label>
+                <select id="bpo-assunto" name="assunto" required aria-describedby="err-bpo-assunto">
+                  <option value="">Selecione um assunto</option>
+                  <option value="Contas a pagar">Contas a pagar</option>
+                  <option value="Contas a receber">Contas a receber</option>
+                  <option value="Fluxo de caixa">Fluxo de caixa</option>
+                  <option value="Implantação e acompanhamento do Conta Azul">Implantação e acompanhamento do Conta Azul</option>
+                  <option value="Outra dúvida sobre BPO">Outra dúvida sobre BPO</option>
+                </select>
+                <span class="field-error" id="err-bpo-assunto" aria-live="polite"></span>
+              </div>
+              <div class="field field-full">
+                <label for="bpo-duvida">Dúvida <span class="label-opt">(opcional)</span></label>
+                <textarea id="bpo-duvida" name="duvida" rows="3" maxlength="400" aria-describedby="bpo-duvida-ajuda err-bpo-duvida"></textarea>
+                <div class="field-meta">
+                  <span class="field-help" id="bpo-duvida-ajuda">Até 400 caracteres. Evite enviar anexos, documentos ou dados financeiros.</span>
+                  <span class="field-count" aria-live="off">0 / 400</span>
+                </div>
+                <span class="field-error" id="err-bpo-duvida" aria-live="polite"></span>
+              </div>
+            </div>
+            <div class="bpo-submit-row">
+              <button class="btn solid bpo-submit" type="submit">Enviar dúvida sobre BPO</button>
+              <p class="bpo-status" role="status" aria-live="polite"></p>
+            </div>
+            <p class="bpo-nojs-note">Para enviar sem JavaScript enquanto o endpoint do formulário estiver em configuração, escreva diretamente para <a href="mailto:consuteccontabilidade@hotmail.com?subject=Consulta%20sobre%20BPO%20Financeiro">consuteccontabilidade@hotmail.com</a> ou fale pelo <a href="https://wa.me/5513991069017?text=Ol%C3%A1%21%20Gostaria%20de%20entender%20como%20funciona%20o%20BPO%20Financeiro.">WhatsApp</a>.</p>
+          </form>
+        </div>
       </div>
     </section>
     <section class="wrap section about" id="escritorio">

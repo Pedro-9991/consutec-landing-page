@@ -222,7 +222,7 @@ applyMotion();
 if ('IntersectionObserver' in window) {
   const SELECTORS = [
     'main > section:not(.hero) .kicker', 'main > section:not(.hero) h2', '.section-head > p', 'h3',
-    '.service', '.bpo p:not(.kicker)', '.bpo .btn', '.bpo-feature', '.about h2 + p', '.director',
+    '.service', '.bpo p:not(.kicker)', '.bpo-action', '.bpo-feature', '.about h2 + p', '.director',
     '.profiles', '.news .tabs', '.faq-list details', '.reviews-grid li', '.contact-buttons', '.channels li', '.address',
     'footer .foot', '[data-reveal]',
   ].join(',');
