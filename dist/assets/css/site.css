@@ -87,7 +87,7 @@ img { max-width: 100%; display: block; }
 h1 { font-size: clamp(3rem, 6vw, 6rem); line-height: .98; letter-spacing: -.055em; }
 h1 em { display: block; letter-spacing: -.06em; }
 .lead { margin-top: 1.45rem; max-width: 41ch; font-size: clamp(1.05rem, 1.25vw, 1.2rem); line-height: 1.6; }
-.hero-actions { display: flex; flex-direction: column; align-items: flex-start; gap: .7rem; margin-top: 1.6rem; }
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem 1.15rem; margin-top: 1.6rem; }
 .hero-actions .under { gap: .7rem; text-decoration: none; border-bottom: 1px solid currentColor; }
 .hero-actions .under::after { content: "↓"; color: var(--accent); font-size: 1.15em; }
 
@@ -184,6 +184,53 @@ summary { list-style: none; }
 .timeline > div { display: grid; grid-template-columns: minmax(5.2rem, auto) 1fr; gap: 1rem; align-items: baseline; padding: .85rem 0; border-bottom: 1px solid var(--line); }
 .timeline dt { font: 600 .81rem/1.4 Consolas, "Courier New", monospace; color: var(--accent-ink); }
 .timeline dd { color: var(--text); }
+.story-feature { align-items: stretch; gap: clamp(1.25rem, 4vw, 4rem); }
+.story-intro { align-self: center; }
+.story-intro > p:not(.rubric) { max-width: 44ch; }
+.story-intro .btn { margin-top: 1.35rem; }
+.tax-cover {
+  display: grid;
+  align-content: space-between;
+  gap: 1.75rem;
+  min-height: 13.5rem;
+  padding: clamp(1.15rem, 3vw, 2.25rem);
+  border: 1px solid #e8c3bd;
+  background: radial-gradient(ellipse at 94% 28%, #ffc2b2 0%, transparent 55%), linear-gradient(145deg, #fff5f2 12%, #ffe0d8 100%);
+  color: #651b19;
+}
+.tax-cover > span { font-size: .78rem; font-weight: 650; letter-spacing: .09em; text-transform: uppercase; }
+.tax-cover strong { white-space: nowrap; font-size: clamp(1.85rem, 4.2vw, 4.7rem); line-height: 1; letter-spacing: -.085em; }
+.tax-cover em { color: var(--accent-ink); font: italic 400 1em/1 var(--serif); }
+
+/* Artigo de Reforma Tributária */
+.article-header { border-bottom: 1px solid var(--line); }
+.article-header > .wrap, .article-foot > .wrap { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .4rem 1rem; }
+.article-header img { width: clamp(7.4rem, 12vw, 10rem); height: auto; }
+.article-header > .wrap { min-height: 74px; padding-block: .35rem; }
+.article-mast { border-bottom: 1px solid var(--line); background: linear-gradient(135deg, var(--white) 60%, #fff6f3); padding-block: clamp(2.25rem, 7.5vw, 7rem); }
+.article-mast-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: stretch; gap: clamp(1.75rem, 5vw, 5.5rem); }
+.article-mast h1 { font-size: clamp(2.7rem, 5.8vw, 6rem); }
+.article-mast .tax-cover { min-height: clamp(13.5rem, 28vw, 24rem); }
+.article-date { margin-top: 1.35rem; font-size: .88rem; color: var(--muted); }
+.article-layout { display: grid; grid-template-columns: minmax(9rem, 1fr) minmax(0, 44rem); gap: clamp(2rem, 7vw, 7rem); max-width: 66rem; padding-block: clamp(2.25rem, 6vw, 5.5rem); }
+.article-index { position: sticky; top: 2rem; align-self: start; display: grid; gap: .15rem; border-top: 2px solid var(--accent); }
+.article-index p { padding-block: .75rem .25rem; color: var(--ink); font-size: .85rem; font-weight: 700; }
+.article-index a { display: flex; align-items: center; min-height: 44px; font-size: .92rem; }
+.article-body { min-width: 0; font-size: clamp(1rem, 1.4vw, 1.12rem); line-height: 1.65; }
+.article-body h2 { margin-bottom: .9rem; font-size: clamp(1.85rem, 3.2vw, 3.4rem); }
+.article-body section + section, .article-next { margin-top: clamp(2.25rem, 5vw, 4.75rem); }
+.article-body p + p { margin-top: .9rem; }
+.article-note, .article-next { background: var(--surface); border-left: 3px solid var(--accent); padding: clamp(1.1rem, 3vw, 2rem); }
+.article-note { margin-top: 1.35rem; }
+.article-note h3 { margin-bottom: .4rem; }
+.article-timeline > div { grid-template-columns: minmax(6.35rem, auto) 1fr; }
+.article-timeline dd strong { color: var(--ink); }
+.article-checklist, .article-sources ul { padding-left: 1.25em; margin-top: .8rem; color: var(--text); }
+.article-checklist li + li, .article-sources li + li { margin-top: .55rem; }
+.article-checklist li::marker, .article-sources li::marker { color: var(--accent-ink); }
+.article-next .btn { margin-top: 1rem; }
+.article-foot { border-top: 1px solid var(--line); padding-block: 1rem; }
+.article-foot small { color: var(--muted); }
 
 /* Dúvidas */
 .faq h2 { max-width: 13ch; }
@@ -193,7 +240,15 @@ summary { list-style: none; }
 .faq-list ul { padding-left: 1.3rem; }
 .faq-list li a { display: inline-block; padding: .42rem 0; }
 
-/* Contato */
+/* Avaliações e contato */
+.reviews { border-top: 1px solid var(--line); background: linear-gradient(150deg, #fff8f6, var(--white) 66%); }
+.reviews-head h2 { max-width: 16ch; }
+.reviews-head .under { gap: .5rem; }
+.reviews-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 0; gap: .9rem; list-style: none; }
+.reviews-grid li { border: 1px solid var(--line); border-top: 2px solid var(--accent); background: var(--white); padding: clamp(1rem, 2.2vw, 1.9rem); }
+.review-stars { display: block; color: var(--accent-ink); font-size: 1.1rem; letter-spacing: .13em; margin-bottom: .65rem; }
+.reviews-grid blockquote p { color: var(--ink); font: 400 clamp(1.16rem, 2vw, 1.56rem)/1.4 var(--serif); }
+.reviews-source { margin-top: 1rem; color: var(--muted); font-size: .87rem; }
 .contact { background: var(--surface); border-top: 1px solid var(--line); }
 .contact h2 { margin-bottom: 2rem; }
 .contact-buttons, .map-actions { display: flex; gap: .8rem; flex-wrap: wrap; margin-top: 1rem; }
@@ -210,12 +265,18 @@ address { font-style: normal; margin: 1rem 0 .75rem; }
 #map-area iframe { border: 0; width: 100%; height: 260px; margin-top: 1rem; }
 
 /* Rodapé */
-footer { background: var(--white); border-top: 1px solid var(--ink); }
-.foot { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding-block: 2rem; }
-.foot-brand, .instagram { display: flex; align-items: center; gap: .6rem; text-decoration: none; line-height: 1.35; }
-.foot-brand { font-weight: 600; }
-.foot-brand img { width: 152px; height: auto; mix-blend-mode: multiply; }
-.foot small { color: var(--muted); }
+.site-footer { background: var(--white); border-top: 1px solid var(--line); }
+.site-footer::before { content: ""; display: block; height: 2px; background: linear-gradient(90deg, var(--accent) 0%, #ed7d63 21%, transparent 66%); }
+.foot { display: grid; grid-template-columns: minmax(0, 1.6fr) 1fr auto; align-items: start; gap: clamp(1.2rem, 4vw, 4rem); padding-block: clamp(1.75rem, 4vw, 3.6rem); }
+.foot-brand { display: block; width: fit-content; }
+.foot-brand img { width: 168px; height: auto; }
+.foot-identity p { margin-top: .15rem; max-width: 28ch; }
+.footer-nav, .foot-contact { display: grid; justify-items: start; gap: .2rem; }
+.footer-nav a, .foot-contact .instagram { display: inline-flex; align-items: center; gap: .55rem; min-height: 44px; font-weight: 600; text-decoration: none; }
+.footer-nav a:hover, .foot-contact .instagram:hover { text-decoration: underline; }
+.foot-end { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .25rem 1rem; border-top: 1px solid var(--line); padding-block: .5rem; }
+.foot-end small { color: var(--muted); }
+.foot-end .under { gap: .45rem; }
 
 /* Entradas por rolagem */
 /* O JS marca com .rv só os textos que começam abaixo da primeira tela. A classe é removida
@@ -238,6 +299,11 @@ footer { background: var(--white); border-top: 1px solid var(--ink); }
   .hero-grid { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); column-gap: .5rem; }
   .hero-stage { margin-right: -2%; }
   .hero-facts { gap: .35rem 1.75rem; }
+}
+@media (min-width: 701px) and (max-width: 900px), (max-width: 430px) {
+  .hero-actions .insta-name { display: none; }
+  .hero-actions .insta-btn { padding-inline: .8rem; }
+  .hero-actions .under, .hero-actions .insta-btn { font-size: .9rem; }
 }
 @media (max-width: 700px) {
   .hero-grid { grid-template-columns: 1fr; padding-top: clamp(1.75rem, 5vw, 2.5rem); }
@@ -269,13 +335,18 @@ footer { background: var(--white); border-top: 1px solid var(--ink); }
   :root:not(.js) { scroll-padding-top: 8px; }
   h1 { font-size: clamp(2.7rem, 11.5vw, 4.4rem); }
   .lead { margin-top: 1rem; }
-  .hero-actions { margin-top: 1.2rem; gap: .35rem; }
+  .hero-actions { margin-top: 1.2rem; gap: .5rem .85rem; }
   .hero-facts { flex-direction: column; font-size: .9rem; padding-top: .9rem; }
   .section-head, .bpo-grid, .about, .faq, .contact-grid, .story { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
   .section-head > p { max-width: 42ch; }
   .profiles { margin-top: .4rem; }
   .story aside { padding: 1.2rem; border-top: 1px solid var(--line); }
-  .foot small { flex-basis: 100%; }
+  .article-mast-grid, .article-layout { grid-template-columns: minmax(0, 1fr); }
+  .article-index { position: static; }
+  .article-mast .tax-cover { min-height: 12rem; }
+  .reviews-grid { grid-template-columns: 1fr; }
+  .foot { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .foot-identity { grid-column: 1 / -1; }
 }
 @media (max-width: 540px) {
   .services { grid-template-columns: 1fr; gap: .65rem; }
@@ -299,6 +370,12 @@ footer { background: var(--white); border-top: 1px solid var(--ink); }
 @media (max-width: 355px) {
   .brand img { width: 94px; }
   .header-cta { padding-inline: .6rem; }
+  .hero-actions { column-gap: .6rem; }
+  .hero-actions .under, .hero-actions .insta-btn { gap: .4rem; font-size: .85rem; }
+  .hero-actions .insta-btn { padding-inline: .7rem; }
+  .hero-actions .insta-btn .ic { width: 1.05rem; height: 1.05rem; }
+  .utility-row { gap: .5rem; }
+  .utility-info .ic { display: none; }
 }
 @media print {
   .motion-on .rv { opacity: 1 !important; translate: none !important; filter: none !important; }

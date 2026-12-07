@@ -6,18 +6,19 @@ Landing page estática para revisão da Consutec, com o catálogo institucional,
 
 Abra `dist/index.html` no navegador ou sirva `dist/` em um servidor estático. Para testar localmente com Python, use `python -m http.server 8000 --directory dist` e abra `http://localhost:8000`. O projeto não requer instalação de pacotes nem compilação.
 
-- `dist/index.html` contém os textos, o catálogo, os links comerciais e os artigos.
+- `dist/index.html` contém o catálogo, os canais de contato, as avaliações e as chamadas de Atualidades.
+- `dist/atualidades/reforma-tributaria.html` contém o artigo editorial, com índice, cronograma e retorno à landing.
 - `dist/assets/css/site.css` define cores, espaçamento, tipografia e pontos de quebra.
 - `dist/assets/js/site.js` controla menu móvel, abas de atualidades, entradas por rolagem, giro do símbolo e abertura opcional do mapa.
 - `dist/assets/js/model.js` desenha o C em WebGL. O modelo original em `materiais/marca/textured.glb` tem 249.920 triângulos e 17,1 MB. A malha compacta em `dist/assets/marca/c-malha.js` preserva o volume e as cores com 13.784 triângulos e 219 KB. Pode ser aberta diretamente do disco.
-- A abertura começa pelo pôster de 44 KB e carrega a malha quando o símbolo está visível. Com economia de dados ou movimento reduzido, a malha só é solicitada por interação. O símbolo reage ao ponteiro e ao controle de ângulo por toque ou teclado. O botão ao lado permite pausar os efeitos. Sem WebGL, a página usa o pôster.
+- A abertura começa pelo pôster de 44 KB e carrega a malha quando o símbolo está visível. Em economia de dados ou movimento reduzido, permanece o pôster. O símbolo oscila sozinho e reage ao ponteiro em dispositivos com mouse. A barra superior permite pausar as animações. Sem WebGL, a página usa o pôster.
 - A pasta do BPO usa `dist/assets/js/pasta-bpo.js`, `dist/assets/css/pasta-bpo.css` e quatro WebP em `dist/assets/imagens/bpo/`. Os PNG originais ficam em `materiais/bpo/pasta-sanfonada/`. Passe o ponteiro, toque ou use Tab para selecionar uma folha. Escape fecha a pasta. Sem JavaScript, a foto acompanha a lista das três rotinas.
 
 Os pedidos de reunião e orçamento abrem o WhatsApp, onde o visitante revisa e envia a mensagem. Para atualizar um número, confira tanto a apresentação quanto os destinos wa.me e tel. O mapa consulta o Google apenas quando o visitante escolhe carregá-lo. A rota está disponível também sem JavaScript.
 
 ## Revisão e publicação
 
-A versão é para aprovação do diretor Francisco Ribamar Alves Coelho. Os resumos de Reforma Tributária e Escala 6×1 e jornada têm data de consulta e fontes oficiais nos próprios artigos; o diretor deve conferir redação, vigência, eventuais decisões judiciais posteriores e aplicabilidade antes da publicação. Ao atualizar um tema, revisar o resumo e o link e alterar a data da consulta. O projeto inclui as perguntas comerciais como contatos contextualizados. Depoimentos, registro profissional e qualificações exigem verificação prévia.
+A versão é para aprovação do diretor Francisco Ribamar Alves Coelho. O artigo de Reforma Tributária e o resumo de Escala 6×1 e jornada têm data de consulta e fontes oficiais nos próprios artigos; o diretor deve conferir redação, vigência, eventuais decisões judiciais posteriores e aplicabilidade antes da publicação. Ao atualizar um tema, revisar o resumo e o link e alterar a data da consulta. O projeto inclui as perguntas comerciais como contatos contextualizados. Depoimentos, registro profissional e qualificações exigem verificação prévia.
 
 Após aprovação, publicar somente o conteúdo de `dist/` na hospedagem estática escolhida. Configurar a URL canônica e a imagem de compartilhamento quando o domínio de produção estiver definido. Confirmar o destino da Área do Cliente legada e eventuais redirecionamentos antes da troca de domínio.
 
