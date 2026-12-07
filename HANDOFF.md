@@ -2,6 +2,23 @@
 
 Registro de continuidade entre modelos (Claude, Codex ou outro). Fica na raiz, fora de `dist/`.
 
+## Acabamento para apresentação comercial · 7 de dezembro de 2026
+
+O roteiro vigente é [Acabamento da landing page](referencias/acabamento/PROMPT-OPUS.md). A branch de trabalho é `feat/acabamento-landing`. Ela reúne a pasta do PR #6, presente na `main` em `fd14272`, e a versão editorial do PR #4 em `999b637`. O histórico de CP0 a CP7 abaixo documenta a base.
+
+| Frente | Estado nesta preparação | Primeiro resultado a registrar |
+| --- | --- | --- |
+| Base e materiais | Integrados e conferidos | Usar a branch existente e capturar a aparência inicial |
+| Cabeçalho e rodapé | A implementar | WhatsApp no topo, navegação e nova marca sobre preto no rodapé |
+| Primeira dobra | A implementar | Tipografia dos links, Instagram de contorno e três faixas empilhadas |
+| Formulário BPO | A implementar | Interface e transporte testados separadamente, com destino verificado |
+| Qualidade do C | A implementar | Comparação visual e técnica na mesma pose |
+| Aceite da landing | Pendente | Prévia final, testes, recebimento na caixa e revisão empresarial |
+
+A nova marca com transparência e as quatro fotos distintas foram preservadas fora de `dist/`. O recorte de “Conheça os serviços” é referência do estilo a alterar. O briefing identifica os seis arquivos. Para continuidade, atualizar esta tabela e registrar cada incremento com o que foi feito, arquivos envolvidos, teste executado e próximo passo. O SHA pode ser obtido pelo histórico do respectivo commit.
+
+Na base integrada, os testes em Chrome passaram em 320, 375, 768 e 1440 px para a pasta e os recursos editoriais. Foram conferidos o percurso do artigo, as abas, o rodapé, o mapa sob demanda, teclado, toque emulado, movimento reduzido, alternativas sem JS/WebGL e os caminhos de arquivo local, HTTP e subdiretório. O teste do formulário pertence à próxima implementação.
+
 ## Pasta BPO · CP4
 
 - CP4.1 — Foto de repouso e três materiais derivados dos quatro PNG originais.
@@ -16,7 +33,7 @@ Os testes em Chrome cobriram 320, 375, 768 e 1440 px, mouse, foco, Enter, Espaç
 ## Como retomar
 
 1. Ler `AGENTS.md`, `README.md` e este arquivo.
-2. Conferir `git branch --show-current` (branch do CP4 `feat/cp4-pasta-bpo`), `git log --oneline -15` e `git diff main...HEAD --stat`.
+2. Conferir a branch de trabalho `feat/acabamento-landing`, o histórico recente e as mudanças locais antes de editar.
 3. Se o código estiver à frente do último checkpoint abaixo, reconciliar este registro antes de continuar.
 4. Executar a "Próxima ação" registrada no fim do arquivo.
 
@@ -44,13 +61,13 @@ Próxima versão da landing estática da Consutec Contabilidade, entregue como P
 | 2 | Navegação (desktop e celular, foco, Escape, âncoras) + botão "Instagram da Consutec" com brilho sobre roxo | implementada e testada no Chromium (CP2); Firefox/Safari por conferir na frente 7 |
 | 3 | Revelação de textos por rolagem (14–22 px, blur 4–6 px, 450–650 ms, IntersectionObserver, uma vez) | implementada e testada no Chromium (CP3) |
 | 4 | BPO: pasta vermelha em camadas que abre e folheia em 3 estados | concluída e testada no Chromium |
-| 5 | Atualidades: chamada editorial curta + `dist/atualidades/reforma-tributaria.html`; manter #atualidades, #reforma, #jornada | implementada no PR #4 |
-| 6 | Avaliações (3 trechos literais) + rodapé reorganizado | implementada no PR #4 |
-| 7 | Validação 320/375/768/1440, movimento reduzido, sem JS, sem WebGL, rede (sem GLB), capturas, vídeo, PR rascunho | testes editoriais no PR #4 e testes do BPO no CP4.3 |
+| 5 | Atualidades: chamada editorial curta + `dist/atualidades/reforma-tributaria.html`; manter #atualidades, #reforma, #jornada | implementada e testada (CP5); revisão técnica do diretor pendente |
+| 6 | Avaliações (3 trechos literais) + rodapé reorganizado | implementada e testada (CP6); revisão editorial antes de publicar |
+| 7 | Validação integrada | CP4 e frente editorial testados em Chromium. Conferir novamente após o acabamento. |
 
 ## Ordem planejada
 
-0 → 1 → 2 → 3 → 4 → 5 → 6 → 7. Um commit pequeno por frente, com este arquivo atualizado no mesmo commit.
+As frentes editoriais 5–7 e a pasta do CP4 compõem a base de acabamento. As decisões abaixo registram a evolução das versões anteriores.
 
 ## Prévia e testes
 
@@ -79,8 +96,8 @@ Próxima versão da landing estática da Consutec Contabilidade, entregue como P
 
 ## Falhas abertas
 
-- Barra utilitária quebra em duas linhas em 320 px (horário). Já existia; não afeta o cabeçalho fixo. Avaliar na frente 6/7.
-- O artigo e seu retorno à seção Atualidades estão no PR #4.
+- Barra utilitária a 320 px recebeu espaçamento compacto.
+- Revisão técnica do artigo e revisão editorial dos depoimentos pelo proprietário/diretor antes da publicação. Firefox e Safari não foram executados nesta sessão.
 
 ## Checkpoints
 
@@ -89,6 +106,10 @@ Próxima versão da landing estática da Consutec Contabilidade, entregue como P
 - **CP2** — Frente 2 completa: botão Instagram + cabeçalho fixo e menu acessível (branch `feat/consutec-v2-retomada`, partindo da `main` em bb853af). Testado em 320/375/768/1440 px (sem overflow; menu em uma linha em 768; âncoras abaixo do cabeçalho; Enter/Tab/Escape e foco), sem JS, movimento reduzido e pausa geral.
 - **CP3** — Frente 3: revelação de textos por rolagem (granular, uma vez, com foco e âncora revelando de imediato). Testada em 1440 e 375 px, âncora direta, salto de rolagem, tabulação rápida (60 Tab), movimento reduzido, pausa geral e sem JS.
 
+- **CP5** — A landing abre um artigo estático de Reforma Tributária com índice, cronograma e fontes (consulta em 05/12/2026). Os painéis `#reforma` e `#jornada` continuam navegáveis por teclado e URL. O artigo volta a Atualidades e mantém o contato contextual.
+- **CP6** — Três trechos de avaliações da captura fornecida pelo proprietário, sem nomes, média ou contagem. Rodapé reorganizado com assinatura, navegação e Instagram. Na abertura, Instagram e serviços ficam lado a lado; nas larguras compactas, o botão exibe “Instagram”.
+- **CP7 da prévia atual** — Chromium com 320/375/768/1440 px. Conferidos navegação por teclado, alinhamento das ações, acesso direto a `#jornada`, ida e volta do artigo, mapa simulado após ação, carregamento dos recursos, leitura sem JS, movimento reduzido e pôster sem WebGL. Verificados `file://`, servidor HTTP e subcaminho. A abertura não baixou o GLB. A validação posterior da pasta está registrada em CP4.3.
+
 ## Próxima ação
 
-O CP4 está pronto na branch `feat/cp4-pasta-bpo`. Na integração com `feat/consutec-editorial` (PR #4), preservar as duas folhas de estilo em sequência, o script da pasta e a seção `.bpo-desk`, junto com o artigo e os demais ajustes editoriais. Conferir os registros das duas branches ao conciliar este HANDOFF. A publicação da `main` é uma etapa separada.
+Executar a primeira frente visual do [roteiro do Opus](referencias/acabamento/PROMPT-OPUS.md) e registrar o checkpoint antes de avançar.

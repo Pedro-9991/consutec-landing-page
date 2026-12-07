@@ -68,7 +68,7 @@ mast.addEventListener('focusout', event => {
 });
 window.matchMedia('(max-width: 760px)').addEventListener('change', () => setMenu(false));
 
-// Atualidades: todos os artigos continuam legíveis por âncora sem JavaScript.
+// Atualidades: os dois painéis continuam disponíveis por âncora sem JavaScript.
 const tablist = document.querySelector('.tabs');
 if (tablist) {
   const tabs = Array.from(tablist.querySelectorAll('a'));
@@ -247,7 +247,7 @@ if ('IntersectionObserver' in window) {
   const SELECTORS = [
     'main > section:not(.hero) .kicker', 'main > section:not(.hero) h2', '.section-head > p', 'h3',
     '.service', '.bpo p:not(.kicker)', '.bpo .btn', '.bpo-feature', '.about h2 + p', '.director',
-    '.profiles', '.news .tabs', '.faq-list details', '.contact-buttons', '.channels li', '.address',
+    '.profiles', '.news .tabs', '.faq-list details', '.reviews-grid li', '.contact-buttons', '.channels li', '.address',
     'footer .foot', '[data-reveal]',
   ].join(',');
   const STEP = 70;          // ms entre vizinhos que entram juntos
