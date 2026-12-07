@@ -25,7 +25,12 @@ async function checkPage(url, width, height, {mobile = width < 700, useServe = t
     const footNav = [...document.querySelectorAll('.footer-nav a')].map(a => ({text: a.textContent.trim(), href: a.getAttribute('href')}));
     const footEndBorder = getComputedStyle(document.querySelector('.foot-end')).borderTopWidth;
     const brokenImgs = [...document.querySelectorAll('img')].filter(i => !i.complete || i.naturalWidth === 0).map(i => i.getAttribute('src'));
-    return {overflow, headerLinks, navLeftovers, footerImgs, footNav, footEndBorder, brokenImgs};
+    const facts = [...document.querySelectorAll('.hero-facts li')].map(li => ({text: li.innerText.trim(), bg: getComputedStyle(li).backgroundColor, color: getComputedStyle(li).color}));
+    const under = document.querySelector('.under');
+    const underStyle = under ? {font: getComputedStyle(under).fontFamily, weight: getComputedStyle(under).fontWeight} : null;
+    const insta = document.querySelector('.insta-btn');
+    const instaStyle = insta ? {bg: getComputedStyle(insta).backgroundColor, border: getComputedStyle(insta).borderColor} : null;
+    return {overflow, headerLinks, navLeftovers, footerImgs, footNav, footEndBorder, brokenImgs, facts, underStyle, instaStyle};
   })()`);
   const errs = page.console.filter(c => c.startsWith('exception:') || c.startsWith('error:'));
   await page.close();

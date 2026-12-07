@@ -10,12 +10,17 @@ O roteiro vigente é [Acabamento da landing page](referencias/acabamento/PROMPT-
 | --- | --- | --- |
 | Base e materiais | Concluída | Capturas iniciais em `referencias/acabamento/evidencias/00-base/` e ferramentas de teste em `ferramentas/` |
 | Cabeçalho e rodapé | Concluída | WhatsApp único no topo; rodapé preto com navegação, canais, endereço, `assinatura-rodape.webp` e `.foot-end` sem linha; evidências em `01-cabecalho-rodape/` |
-| Primeira dobra | Em andamento | Tipografia dos links, Instagram de contorno e três faixas empilhadas |
-| Formulário BPO | A implementar | Interface e transporte testados separadamente, com destino verificado |
+| Primeira dobra | Concluída | Serifada média nos links `.under`/equivalentes, Instagram branco com contorno roxo e gradiente interno nos caracteres/SVG, e três faixas empilhadas; evidências em `02-primeira-dobra/` |
+| Formulário BPO | Em andamento | Interface e transporte testados separadamente, com destino verificado |
 | Qualidade do C | A implementar | Comparação visual e técnica na mesma pose |
 | Aceite da landing | Pendente | Prévia final, testes, recebimento na caixa e revisão empresarial |
 
 ### Registro do acabamento
+
+- **CP-A2 · Primeira dobra (tipografia de links, Instagram e três faixas)**:
+  - **Feito**: aplicada a serifada média (`var(--serif)`, peso `500`) aos links `.under` (“Conheça os serviços”, “Voltar ao início”, “Ver avaliações no Google”, “Traçar rota”, “Voltar a Atualidades”) e equivalentes (`.svc-body a`, `.topic-contact`, `.foot-route`), separando o símbolo de seta do sublinhado. Reformulado `.insta-btn` para fundo branco estável com contorno roxo contínuo (`rgba(67, 24, 127, .42)`) e gradiente animado estritamente dentro dos caracteres (`background-clip: text` com fallback sólido) e do traço SVG (`<linearGradient>` com `stop-color`), fechando o ciclo em `#43187f` (contraste mínimo `6,04:1` sobre branco) e congelando em roxo estático na pausa, movimento reduzido e sem JS. Transformado `.hero-facts` em faixa vertical única com três painéis empilhados em desktop e celular (branco `#ffffff`, vermelho `#d11e1b` com contraste `5,36:1`, preto `#111111`), na redação exata solicitada.
+  - **Teste**: `node ferramentas/capturas.mjs referencias/acabamento/evidencias/02-primeira-dobra`, `node ferramentas/verificar.mjs` (320, 375, 768, 1440 px, `/consutec-landing-page/` e `file://`) e verificação específica a 320 px com pausa manual e `prefers-reduced-motion: reduce`; zero transbordamento horizontal, zero erros e roxo estático confirmado.
+  - **Próxima ação**: implementar a Frente 3 (formulário curto e acessível de contato na seção BPO Financeiro em `.bpo-action`, validado com receptor simulado e distinguindo configuração de endpoint real).
 
 - **CP-A1 · Cabeçalho, rodapé preto e assinatura**:
   - **Feito**: removidos o botão `Menu`, o `#mainnav` e os ouvintes/regras exclusivos do menu em `dist/index.html`, `dist/assets/js/site.js` e `dist/assets/css/site.css`, mantendo apenas a assinatura à esquerda e o botão do WhatsApp à direita em todas as larguras (preservando o atalho de teclado para o conteúdo, a pausa de animações e as âncoras). Gerada `dist/assets/marca/assinatura-rodape.webp` (686×256, transparência preservada) a partir de `materiais/marca/consutec-branca-transparente.png`. Reformulado o `.site-footer` sobre `#111111` em 4 grupos (identidade, navegação com Serviços/O escritório/Atualidades/Contato, atendimento com WhatsApp/fixo/e-mail/Instagram, escritório com endereço/horário/rota), retirada a borda horizontal de `.foot-end` e harmonizado o rodapé de `dist/atualidades/reforma-tributaria.html` com caminhos relativos (`../`).
@@ -124,4 +129,4 @@ As frentes editoriais 5–7 e a pasta do CP4 compõem a base de acabamento. As d
 
 ## Próxima ação
 
-Executar a Frente 2 (tipografia de links, Instagram com traço/texto em gradiente sobre branco e três faixas verticais de fatos) do [roteiro do Opus](referencias/acabamento/PROMPT-OPUS.md), validar no Chrome e registrar o checkpoint.
+Executar a Frente 3 (formulário de contato do BPO Financeiro em `.bpo-action`, interface e transporte testados separadamente) do [roteiro do Opus](referencias/acabamento/PROMPT-OPUS.md), validar no Chrome e registrar o checkpoint.
