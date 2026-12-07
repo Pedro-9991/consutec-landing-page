@@ -1,0 +1,13 @@
+import {launch} from './cdp.mjs';
+import {createSite} from './servidor.mjs';
+const site = createSite();
+const ORIGIN = 'http://localhost:8000';
+const browser = await launch();
+const page = await browser.newPage();
+await page.serve(ORIGIN, site);
+await page.viewport(1440, 900);
+await page.goto(ORIGIN + '/', {wait: 3000});
+console.log(await page.eval(`({href: location.href, title: document.title, webgl: !!document.createElement('canvas').getContext('webgl'), canvasVis: getComputedStyle(document.querySelector('.sculpture canvas')).visibility, cls: document.documentElement.className})`));
+await page.shot(process.argv[2] || 'smoke.png');
+console.log(page.console, page.external, site.state.requests);
+await browser.close();
