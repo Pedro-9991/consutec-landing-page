@@ -9,13 +9,18 @@ O roteiro vigente é [Acabamento da landing page](referencias/acabamento/PROMPT-
 | Frente | Estado atual | Registro e evidências |
 | --- | --- | --- |
 | Base e materiais | Concluída | Capturas iniciais em `referencias/acabamento/evidencias/00-base/` e ferramentas de teste em `ferramentas/` |
-| Cabeçalho e rodapé | A implementar | WhatsApp no topo, navegação e nova marca sobre preto no rodapé |
-| Primeira dobra | A implementar | Tipografia dos links, Instagram de contorno e três faixas empilhadas |
+| Cabeçalho e rodapé | Concluída | WhatsApp único no topo; rodapé preto com navegação, canais, endereço, `assinatura-rodape.webp` e `.foot-end` sem linha; evidências em `01-cabecalho-rodape/` |
+| Primeira dobra | Em andamento | Tipografia dos links, Instagram de contorno e três faixas empilhadas |
 | Formulário BPO | A implementar | Interface e transporte testados separadamente, com destino verificado |
 | Qualidade do C | A implementar | Comparação visual e técnica na mesma pose |
 | Aceite da landing | Pendente | Prévia final, testes, recebimento na caixa e revisão empresarial |
 
 ### Registro do acabamento
+
+- **CP-A1 · Cabeçalho, rodapé preto e assinatura**:
+  - **Feito**: removidos o botão `Menu`, o `#mainnav` e os ouvintes/regras exclusivos do menu em `dist/index.html`, `dist/assets/js/site.js` e `dist/assets/css/site.css`, mantendo apenas a assinatura à esquerda e o botão do WhatsApp à direita em todas as larguras (preservando o atalho de teclado para o conteúdo, a pausa de animações e as âncoras). Gerada `dist/assets/marca/assinatura-rodape.webp` (686×256, transparência preservada) a partir de `materiais/marca/consutec-branca-transparente.png`. Reformulado o `.site-footer` sobre `#111111` em 4 grupos (identidade, navegação com Serviços/O escritório/Atualidades/Contato, atendimento com WhatsApp/fixo/e-mail/Instagram, escritório com endereço/horário/rota), retirada a borda horizontal de `.foot-end` e harmonizado o rodapé de `dist/atualidades/reforma-tributaria.html` com caminhos relativos (`../`).
+  - **Teste**: `node ferramentas/capturas.mjs referencias/acabamento/evidencias/01-cabecalho-rodape` e `node ferramentas/verificar.mjs` em 320, 375, 768 e 1440 px, sob `/`, `/consutec-landing-page/` e `file://`, com zero transbordamento horizontal, zero erros de console, zero imagens quebradas e `foot-end` sem borda superior.
+  - **Próxima ação**: implementar a Frente 2 (tipografia editorial nos links `.under` e equivalentes, botão Instagram branco com contorno roxo e gradiente interno nos caracteres/ícone, e bloco `.hero-facts` transformado em três painéis verticais empilhados).
 
 - **CP-A0 · Base e capturas iniciais**:
   - **Feito**: preservados os utilitários locais em `ferramentas/` (`servidor.mjs`, `cdp.mjs`, `capturas.mjs`, `smoke.mjs`) e registradas as capturas da base (`origin/main` pós-PR #7) em `referencias/acabamento/evidencias/00-base/` na nova branch `feat/acabamento-entrega`.
@@ -119,4 +124,4 @@ As frentes editoriais 5–7 e a pasta do CP4 compõem a base de acabamento. As d
 
 ## Próxima ação
 
-Executar a Frente 1 (cabeçalho e rodapé preto) do [roteiro do Opus](referencias/acabamento/PROMPT-OPUS.md), validar em Chrome e registrar o checkpoint antes de avançar para a Frente 2.
+Executar a Frente 2 (tipografia de links, Instagram com traço/texto em gradiente sobre branco e três faixas verticais de fatos) do [roteiro do Opus](referencias/acabamento/PROMPT-OPUS.md), validar no Chrome e registrar o checkpoint.

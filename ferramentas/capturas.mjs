@@ -65,8 +65,8 @@ for (const v of VIEWS) {
     await page.shotEl(f(`bpo-folha-${i + 1}`), '.bpo-desk');
   }
   await page.shotEl(f('bpo-acao'), '.bpo-action', 16);
-  await page.shotEl(f('rodape'), '.site-footer');
   await scrollThrough(page);
+  await page.shotEl(f('rodape'), '.site-footer');
   await page.shot(path.join(out, `${v.name}-pagina.webp`), {full: true, quality: 70});
   report[v.name] = {canvas, console: page.console.slice(), external: page.external.slice()};
   // Artigo: topo e rodapé.

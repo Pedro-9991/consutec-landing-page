@@ -104,9 +104,11 @@ async function makePage({send, sessionId, listeners, targetId, browserSend}) {
     waiters.push(w);
     setTimeout(() => { if (waiters.includes(w)) { waiters.splice(waiters.indexOf(w), 1); reject(new Error('timeout ' + method)); } }, timeout);
   });
+  let currentDpr = 1;
   const page = {
     send, console: console_, requests,
     async viewport(width, height, {mobile = width < 700, dpr = 1, touch = mobile} = {}) {
+      currentDpr = dpr;
       await send('Emulation.setDeviceMetricsOverride', {width, height, deviceScaleFactor: dpr, mobile});
       await send('Emulation.setTouchEmulationEnabled', touch ? {enabled: true, maxTouchPoints: 5} : {enabled: false});
     },
@@ -156,11 +158,13 @@ async function makePage({send, sessionId, listeners, targetId, browserSend}) {
     },
     async shot(file, {full = false, clip, format, quality} = {}) {
       format ||= file.endsWith('.png') ? 'png' : file.endsWith('.jpg') ? 'jpeg' : 'webp';
-      const params = {format, captureBeyondViewport: full};
+      const params = {format, captureBeyondViewport: Boolean(full || clip)};
       if (format !== 'png') params.quality = quality ?? 82;
       if (full) {
         const {cssContentSize} = await send('Page.getLayoutMetrics');
-        params.clip = {x: 0, y: 0, width: cssContentSize.width, height: Math.min(cssContentSize.height, 16000), scale: 1};
+        const h = Math.min(cssContentSize.height, 16000);
+        const scale = format === 'webp' && h * currentDpr > 16000 ? Math.min(1, 16000 / (h * currentDpr)) : 1;
+        params.clip = {x: 0, y: 0, width: cssContentSize.width, height: h, scale};
       }
       if (clip) params.clip = {scale: 1, ...clip};
       const {data} = await send('Page.captureScreenshot', params);
@@ -172,8 +176,9 @@ async function makePage({send, sessionId, listeners, targetId, browserSend}) {
       return page.eval(`(() => { const e = document.querySelector(${JSON.stringify(selector)}); if (!e) return null; const r = e.getBoundingClientRect(); return {x: r.left + scrollX, y: r.top + scrollY, width: r.width, height: r.height, vx: r.left, vy: r.top}; })()`);
     },
     async shotEl(file, selector, pad = 0) {
-      await page.eval(`document.querySelector(${JSON.stringify(selector)}).scrollIntoView({block: 'center', behavior: 'instant'})`);
-      await sleep(250);
+      const target = await page.box(selector);
+      if (target) await page.eval(`scrollTo({top: ${Math.max(0, Math.round(target.y - 120))}, behavior: 'instant'})`);
+      await sleep(850);
       const b = await page.box(selector);
       return page.shot(file, {clip: {x: Math.max(0, b.x - pad), y: Math.max(0, b.y - pad), width: b.width + pad * 2, height: b.height + pad * 2}});
     },
