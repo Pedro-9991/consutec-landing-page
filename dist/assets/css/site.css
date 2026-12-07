@@ -281,12 +281,16 @@ summary { list-style: none; }
 .channels li:last-child { grid-column: 1 / -1; }
 .channels a { overflow-wrap: anywhere; }
 .channels .ic, .address .ic { color: var(--accent); }
-.address { background: var(--white); border-radius: 6px; border: 1px solid var(--line); padding: clamp(1.3rem, 2.5vw, 2.3rem); align-self: start; }
+.address { display: grid; grid-template-columns: minmax(0, 1fr) minmax(140px, 190px); gap: 1rem 1.35rem; background: var(--white); border-radius: 6px; border: 1px solid var(--line); padding: clamp(1.3rem, 2.5vw, 2.3rem); align-self: start; }
 .address-head { display: flex; align-items: center; gap: .6rem; }
 address { font-style: normal; margin: 1rem 0 .75rem; }
+.address-photo { margin: 0; align-self: start; }
+.address-photo img { width: 100%; height: auto; border-radius: 4px; border: 1px solid var(--line); }
+.address-photo figcaption { margin-top: .45rem; font-size: .78rem; color: var(--muted); line-height: 1.35; }
 .map-actions { align-items: center; }
 .map-actions button { border: 1px solid var(--line); padding: .55rem .75rem; min-height: 44px; border-radius: 4px; }
-#map-area iframe { border: 0; width: 100%; height: 260px; margin-top: 1rem; }
+#map-area { grid-column: 1 / -1; }
+#map-area iframe { border: 0; width: 100%; height: 260px; margin-top: .5rem; }
 
 /* Rodapé */
 .site-footer { background: var(--ink); color: var(--white); }
@@ -387,6 +391,8 @@ address { font-style: normal; margin: 1rem 0 .75rem; }
   .plus { grid-column: 3; }
   .tabs a { font-size: .9rem; padding: .65rem .7rem; }
   .tabs a .ic { width: 1rem; }
+  .address { grid-template-columns: 1fr; }
+  .address-photo { max-width: 240px; }
   .motion-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .motion-toggle { min-width: 32px; justify-content: center; }
 }

@@ -13,9 +13,15 @@ O roteiro vigente é [Acabamento da landing page](referencias/acabamento/PROMPT-
 | Primeira dobra | Concluída | Serifada média nos links `.under`/equivalentes, Instagram branco com contorno roxo e gradiente interno nos caracteres/SVG, e três faixas empilhadas; evidências em `02-primeira-dobra/` |
 | Formulário BPO | Interface pronta; transporte validado com receptor simulado | Falta definir o endpoint público (ex.: Formspree) confirmado para `consuteccontabilidade@hotmail.com` e validar recebimento real; evidências em `03-formulario-bpo/` |
 | Qualidade do C | Concluída | Malha UV 18.000 tri + WebP 1024 px (`366 KB` gzip), mipmaps/anisotropia e `1,5×` mín. em DPR 1; comparativo em `04-c-3d/` |
-| Aceite da landing | Em andamento | Prévia final, testes, recebimento na caixa e revisão empresarial |
+| Aceite da landing | Prévia e testes integrados concluídos; pendente confirmação externa | Fachada integrada, bateria em 320/375/768/1440 px aprovada; falta endpoint do formulário, recebimento real, Firefox/Safari/aparelhos físicos e revisão editorial/técnica |
 
 ### Registro do acabamento
+
+- **CP-A5 · Fotografia da fachada e validação integrada**:
+  - **Feito**: exportada versão responsiva leve da fachada (`dist/assets/imagens/escritorio/kinbor-fachada-480.webp` 480×614 / 25,3 KB e `kinbor-fachada-720.webp` 720×921 / 43,8 KB) a partir de `materiais/escritorio/kinbor-office/01-fachada.jpeg`, integrada ao cartão de endereço (`#contato` · `.address`) com legenda factual (“Edifício Kinbor Office · Sala 909”) e texto alternativo descritivo sem sugerir posse do edifício inteiro. As demais imagens do complexo permaneceram apenas em `materiais/`.
+  - **Teste**: bateria integrada em Chrome (`node ferramentas/verificar.mjs`, `node ferramentas/testar-formulario.mjs`, `node ferramentas/comparar-c.mjs`, `node ferramentas/capturas.mjs referencias/acabamento/evidencias/05-entrega`) cobrindo 320, 375, 768 e 1440 px, `/`, `/consutec-landing-page/`, `file://`, ida/volta ao artigo e acesso direto a `#jornada`, proporção das logos, troca rápida das folhas do BPO por ponteiro/toque/teclado (`Enter`, `Escape`), mapa sob demanda, formulário em sucesso/falha/limite/duplo clique/sem JS (simulado), movimento reduzido, pausa global e ausência de JS/WebGL. Zero transbordamento, zero erros de console, zero download do GLB e zero requisições externas na carga inicial.
+  - **Limitações e pendências externas**: testes executados apenas em Chromium headless no Windows (Firefox, Safari e aparelhos físicos ainda não verificados); transporte do formulário validado contra receptor local simulado (`/__receptor-simulado`), faltando configurar o endpoint público (ex.: Formspree para `consuteccontabilidade@hotmail.com`) e confirmar o recebimento real na caixa da equipe junto à revisão técnica/editorial do diretor antes do merge na `main`.
+  - **Próxima ação**: publicar a branch `feat/acabamento-entrega`, abrir o novo PR com a prévia e as evidências e encaminhar ao proprietário para configuração do endpoint do formulário e revisão comercial.
 
 - **CP-A4 · Acabamento do C em 3D**:
   - **Diagnóstico**: na base (`13.784` triângulos, `6.813` vértices), o descarte de `TEXCOORD_0` e o cozimento da textura em cores por vértice causavam manchas e degraus de interpolação ao redor do filete prateado e das bordas internas/externas do C, agravados pela redução geométrica uniforme na silhueta e por renderização `1×` (640 px) em telas DPR 1.
@@ -141,4 +147,4 @@ As frentes editoriais 5–7 e a pasta do CP4 compõem a base de acabamento. As d
 
 ## Próxima ação
 
-Executar a Frente 5 (fotografia do edifício Kinbor Office com versão leve e legenda factual, seguida da bateria completa de testes e abertura do novo PR) do [roteiro do Opus](referencias/acabamento/PROMPT-OPUS.md).
+Revisão do proprietário sobre o novo PR na branch `feat/acabamento-entrega`, configuração do endpoint público do formulário BPO confirmado para `consuteccontabilidade@hotmail.com` com envio de teste identificado, conferência em Firefox/Safari/celular físico e aprovação editorial antes do merge na `main`.

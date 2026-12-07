@@ -6,13 +6,13 @@
     "vertices": 6813,
     "dpr1": {
       "canvasPx": 640,
-      "msTotal120": 0.8,
-      "msPerFrame": 0.007
+      "msTotal120": 1.7,
+      "msPerFrame": 0.014
     },
     "dpr2": {
       "canvasPx": 1280,
-      "msTotal120": 0.8,
-      "msPerFrame": 0.007
+      "msTotal120": 0.7,
+      "msPerFrame": 0.006
     }
   },
   "depois": {
