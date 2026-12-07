@@ -4,6 +4,8 @@ Landing page estática para revisão da Consutec, com o catálogo institucional,
 
 ## Abrir e editar
 
+O [roteiro de acabamento](referencias/acabamento/PROMPT-OPUS.md) reúne as solicitações do proprietário, os arquivos de referência e os critérios de aceite. O estado de cada frente está em [HANDOFF.md](HANDOFF.md).
+
 Abra `dist/index.html` no navegador ou sirva `dist/` em um servidor estático. Para testar localmente com Python, use `python -m http.server 8000 --directory dist` e abra `http://localhost:8000`. O projeto não requer instalação de pacotes nem compilação.
 
 - `dist/index.html` contém o catálogo, os canais de contato, as avaliações e as chamadas de Atualidades.

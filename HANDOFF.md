@@ -2,6 +2,23 @@
 
 Registro de continuidade entre modelos (Claude, Codex ou outro). Fica na raiz, fora de `dist/`.
 
+## Acabamento para apresentação comercial · 7 de dezembro de 2026
+
+O roteiro vigente é [Acabamento da landing page](referencias/acabamento/PROMPT-OPUS.md). A branch de trabalho é `feat/acabamento-landing`. Ela reúne a pasta do PR #6, presente na `main` em `fd14272`, e a versão editorial do PR #4 em `999b637`. O histórico de CP0 a CP7 abaixo documenta a base.
+
+| Frente | Estado nesta preparação | Primeiro resultado a registrar |
+| --- | --- | --- |
+| Base e materiais | Integrados e conferidos | Usar a branch existente e capturar a aparência inicial |
+| Cabeçalho e rodapé | A implementar | WhatsApp no topo, navegação e nova marca sobre preto no rodapé |
+| Primeira dobra | A implementar | Tipografia dos links, Instagram de contorno e três faixas empilhadas |
+| Formulário BPO | A implementar | Interface e transporte testados separadamente, com destino verificado |
+| Qualidade do C | A implementar | Comparação visual e técnica na mesma pose |
+| Aceite da landing | Pendente | Prévia final, testes, recebimento na caixa e revisão empresarial |
+
+A nova marca com transparência e as quatro fotos distintas foram preservadas fora de `dist/`. O recorte de “Conheça os serviços” é referência do estilo a alterar. O briefing identifica os seis arquivos. Para continuidade, atualizar esta tabela e registrar cada incremento com o que foi feito, arquivos envolvidos, teste executado e próximo passo. O SHA pode ser obtido pelo histórico do respectivo commit.
+
+Na base integrada, os testes em Chrome passaram em 320, 375, 768 e 1440 px para a pasta e os recursos editoriais. Foram conferidos o percurso do artigo, as abas, o rodapé, o mapa sob demanda, teclado, toque emulado, movimento reduzido, alternativas sem JS/WebGL e os caminhos de arquivo local, HTTP e subdiretório. O teste do formulário pertence à próxima implementação.
+
 ## Pasta BPO · CP4
 
 - CP4.1 — Foto de repouso e três materiais derivados dos quatro PNG originais.
@@ -95,4 +112,4 @@ As frentes editoriais 5–7 e a pasta do CP4 compõem a base de acabamento. As d
 
 ## Próxima ação
 
-Iniciar o acabamento a partir desta branch. A pasta animada do CP4 e a versão editorial do PR #4 já estão integradas aqui.
+Executar a primeira frente visual do [roteiro do Opus](referencias/acabamento/PROMPT-OPUS.md) e registrar o checkpoint antes de avançar.
