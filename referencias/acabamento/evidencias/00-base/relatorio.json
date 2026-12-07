@@ -1,0 +1,12 @@
+{
+  "desktop": {
+    "canvas": true,
+    "console": [],
+    "external": []
+  },
+  "celular": {
+    "canvas": true,
+    "console": [],
+    "external": []
+  }
+}

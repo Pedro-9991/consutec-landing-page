@@ -4,16 +4,23 @@ Registro de continuidade entre modelos (Claude, Codex ou outro). Fica na raiz, f
 
 ## Acabamento para apresentação comercial · 7 de dezembro de 2026
 
-O roteiro vigente é [Acabamento da landing page](referencias/acabamento/PROMPT-OPUS.md). A branch de trabalho é `feat/acabamento-landing`. Ela reúne a pasta do PR #6, presente na `main` em `fd14272`, e a versão editorial do PR #4 em `999b637`. O histórico de CP0 a CP7 abaixo documenta a base.
+O roteiro vigente é [Acabamento da landing page](referencias/acabamento/PROMPT-OPUS.md). A branch de trabalho atual é `feat/acabamento-entrega`, criada a partir da `origin/main` atualizada (`eed1dfd`, após integração do PR #7). O histórico de CP0 a CP7 abaixo documenta a base anterior.
 
-| Frente | Estado nesta preparação | Primeiro resultado a registrar |
+| Frente | Estado atual | Registro e evidências |
 | --- | --- | --- |
-| Base e materiais | Integrados e conferidos | Usar a branch existente e capturar a aparência inicial |
+| Base e materiais | Concluída | Capturas iniciais em `referencias/acabamento/evidencias/00-base/` e ferramentas de teste em `ferramentas/` |
 | Cabeçalho e rodapé | A implementar | WhatsApp no topo, navegação e nova marca sobre preto no rodapé |
 | Primeira dobra | A implementar | Tipografia dos links, Instagram de contorno e três faixas empilhadas |
 | Formulário BPO | A implementar | Interface e transporte testados separadamente, com destino verificado |
 | Qualidade do C | A implementar | Comparação visual e técnica na mesma pose |
 | Aceite da landing | Pendente | Prévia final, testes, recebimento na caixa e revisão empresarial |
+
+### Registro do acabamento
+
+- **CP-A0 · Base e capturas iniciais**:
+  - **Feito**: preservados os utilitários locais em `ferramentas/` (`servidor.mjs`, `cdp.mjs`, `capturas.mjs`, `smoke.mjs`) e registradas as capturas da base (`origin/main` pós-PR #7) em `referencias/acabamento/evidencias/00-base/` na nova branch `feat/acabamento-entrega`.
+  - **Teste**: `node ferramentas/capturas.mjs referencias/acabamento/evidencias/00-base` em Chrome headless (desktop 1440×900 DPR 1 e celular 375×812 DPR 2); `relatorio.json` confirma WebGL ativo (`canvas: true`), zero erros de console e acionamento das 3 folhas do BPO (ponteiro no desktop e toque no celular) além do artigo `dist/atualidades/reforma-tributaria.html`.
+  - **Próxima ação**: implementar a Frente 1 (cabeçalho simplificado, rodapé preto com navegação institucional, nova assinatura `consutec-branca-transparente.png` e ajuste de `.foot-end`).
 
 A nova marca com transparência e as quatro fotos distintas foram preservadas fora de `dist/`. O recorte de “Conheça os serviços” é referência do estilo a alterar. O briefing identifica os seis arquivos. Para continuidade, atualizar esta tabela e registrar cada incremento com o que foi feito, arquivos envolvidos, teste executado e próximo passo. O SHA pode ser obtido pelo histórico do respectivo commit.
 
@@ -112,4 +119,4 @@ As frentes editoriais 5–7 e a pasta do CP4 compõem a base de acabamento. As d
 
 ## Próxima ação
 
-Executar a primeira frente visual do [roteiro do Opus](referencias/acabamento/PROMPT-OPUS.md) e registrar o checkpoint antes de avançar.
+Executar a Frente 1 (cabeçalho e rodapé preto) do [roteiro do Opus](referencias/acabamento/PROMPT-OPUS.md), validar em Chrome e registrar o checkpoint antes de avançar para a Frente 2.
