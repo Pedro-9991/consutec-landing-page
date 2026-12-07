@@ -12,10 +12,16 @@ O roteiro vigente é [Acabamento da landing page](referencias/acabamento/PROMPT-
 | Cabeçalho e rodapé | Concluída | WhatsApp único no topo; rodapé preto com navegação, canais, endereço, `assinatura-rodape.webp` e `.foot-end` sem linha; evidências em `01-cabecalho-rodape/` |
 | Primeira dobra | Concluída | Serifada média nos links `.under`/equivalentes, Instagram branco com contorno roxo e gradiente interno nos caracteres/SVG, e três faixas empilhadas; evidências em `02-primeira-dobra/` |
 | Formulário BPO | Interface pronta; transporte validado com receptor simulado | Falta definir o endpoint público (ex.: Formspree) confirmado para `consuteccontabilidade@hotmail.com` e validar recebimento real; evidências em `03-formulario-bpo/` |
-| Qualidade do C | Em andamento | Comparação visual e técnica na mesma pose |
-| Aceite da landing | Pendente | Prévia final, testes, recebimento na caixa e revisão empresarial |
+| Qualidade do C | Concluída | Malha UV 18.000 tri + WebP 1024 px (`366 KB` gzip), mipmaps/anisotropia e `1,5×` mín. em DPR 1; comparativo em `04-c-3d/` |
+| Aceite da landing | Em andamento | Prévia final, testes, recebimento na caixa e revisão empresarial |
 
 ### Registro do acabamento
+
+- **CP-A4 · Acabamento do C em 3D**:
+  - **Diagnóstico**: na base (`13.784` triângulos, `6.813` vértices), o descarte de `TEXCOORD_0` e o cozimento da textura em cores por vértice causavam manchas e degraus de interpolação ao redor do filete prateado e das bordas internas/externas do C, agravados pela redução geométrica uniforme na silhueta e por renderização `1×` (640 px) em telas DPR 1.
+  - **Modificação**: gerada nova malha compacta (`dist/assets/marca/c-malha.js`, `18.000` triângulos, `17.932` vértices, índices `UNSIGNED_SHORT`) a partir de `materiais/marca/textured.glb` preservando costuras UV e vincos por simplificação QEM, com `baseColorTexture` WebP `1024×1024` em `data:` URI (compatível com `file://` sem bloqueio CORS). Atualizado `dist/assets/js/model.js` para amostrar `sampler2D` com mipmaps (`LINEAR_MIPMAP_LINEAR`), `CLAMP_TO_EDGE`, filtragem anisotrópica (até 4×) e resolução mínima `1,5×` em DPR 1 (`960 px`; `1280 px` em DPR 2). Atualizado também o pôster `dist/assets/marca/c-escultura.webp` (`33.038` bytes, antes `44.164` bytes) na pose inicial `(-18°, -6°, 0,9)`.
+  - **Comparação e métricas** (`node ferramentas/comparar-c.mjs` em `referencias/acabamento/evidencias/04-c-3d/comparativo-c-antes-depois.png` e `metricas.json`): antes `219.421` B brutos (`139.567` B gzip), `13.784` tri, `0,007 ms/quadro` (120 quadros em DPR 1/2); depois `578.170` B brutos (`365.955` B gzip, 97,8% menor que o GLB de 17,1 MB), `18.000` tri, `0,004 ms/quadro` em DPR 1 e `0,005 ms/quadro` em DPR 2. Validados `file://`, ausência de WebGL, `prefers-reduced-motion: reduce` e pausa sem erros de console.
+  - **Próxima ação**: executar a Frente 5 (avaliar e integrar a fotografia de fachada em “O escritório”/contato se pertinente, rodar validação completa em 320/375/768/1440 px, teclado, estados de falha/sucesso e atualizar `HANDOFF.md`).
 
 - **CP-A3 · Formulário de contato do BPO**:
   - **Feito (interface)**: substituído o botão anterior em `.bpo-action` por formulário curto integrado ao final da seção (`action action` em desktop, sem comprimir nem deslocar `.bpo-visual` ao trocar de folha), com rótulos persistentes (`Nome`, `E-mail para retorno`, `Assunto` com as 5 opções pedidas, `Dúvida (opcional)` limitada a 400 caracteres e sugestão pela folha ativa sem sobrescrever escolha manual), campo honeypot `_gotcha`, explicação sucinta do uso dos dados, validação associada aos controles (`aria-invalid` + `#err-bpo-*`), bloqueio de reenvio duplicado, preservação dos dados em erro e caminho direto real por `mailto:consuteccontabilidade@hotmail.com` (com dados preenchidos) e WhatsApp quando não há endpoint ativo ou sem JavaScript. Nenhum endpoint fictício ou envio para a própria página foi deixado em `dist/`.
@@ -135,4 +141,4 @@ As frentes editoriais 5–7 e a pasta do CP4 compõem a base de acabamento. As d
 
 ## Próxima ação
 
-Executar a Frente 4 (diagnóstico e refino visual do C em 3D em `dist/assets/js/model.js` e/ou malha compacta a partir de `materiais/marca/textured.glb`, com comparativo antes/depois na mesma pose) do [roteiro do Opus](referencias/acabamento/PROMPT-OPUS.md).
+Executar a Frente 5 (fotografia do edifício Kinbor Office com versão leve e legenda factual, seguida da bateria completa de testes e abertura do novo PR) do [roteiro do Opus](referencias/acabamento/PROMPT-OPUS.md).

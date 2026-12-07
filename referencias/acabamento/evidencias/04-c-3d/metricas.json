@@ -1,0 +1,34 @@
+{
+  "antes": {
+    "rawBytes": 219421,
+    "gzipBytes": 139567,
+    "triangulos": 13784,
+    "vertices": 6813,
+    "dpr1": {
+      "canvasPx": 640,
+      "msTotal120": 0.8,
+      "msPerFrame": 0.007
+    },
+    "dpr2": {
+      "canvasPx": 1280,
+      "msTotal120": 0.8,
+      "msPerFrame": 0.007
+    }
+  },
+  "depois": {
+    "rawBytes": 578170,
+    "gzipBytes": 365955,
+    "triangulos": 18000,
+    "vertices": 17932,
+    "dpr1": {
+      "canvasPx": 960,
+      "msTotal120": 0.5,
+      "msPerFrame": 0.004
+    },
+    "dpr2": {
+      "canvasPx": 1280,
+      "msTotal120": 0.6,
+      "msPerFrame": 0.005
+    }
+  }
+}
