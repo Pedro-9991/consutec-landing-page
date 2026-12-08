@@ -20,15 +20,21 @@ const TYPES = {
 
 export function createSite({root = DIST} = {}) {
   const state = {mode: 'ok', records: [], requests: []};
+  const directory = path.resolve(root);
   function handle({method = 'GET', url, headers = {}, body = ''}) {
     const u = new URL(url, 'http://localhost');
     state.requests.push(method + ' ' + u.pathname);
     if (u.pathname.startsWith('/__receptor-simulado')) return receiver(method, u, headers, body, state);
-    let rel = decodeURIComponent(u.pathname);
-    if (rel.startsWith('/consutec-landing-page')) rel = rel.slice('/consutec-landing-page'.length) || '/';
+    let rel;
+    try { rel = decodeURIComponent(u.pathname); }
+    catch { return {status: 400, headers: {}, body: ''}; }
+    rel = rel.replace(/^\/consutec-landing-page(?=\/|$)/, '') || '/';
     if (rel.endsWith('/')) rel += 'index.html';
-    const file = path.join(root, rel);
-    if (!file.startsWith(root)) return {status: 403, headers: {}, body: ''};
+    const file = path.join(directory, rel);
+    const relative = path.relative(directory, file);
+    if (relative === '..' || relative.startsWith('..' + path.sep) || path.isAbsolute(relative)) {
+      return {status: 403, headers: {}, body: ''};
+    }
     try {
       const data = fs.readFileSync(file);
       return {status: 200, headers: {'content-type': TYPES[path.extname(file).toLowerCase()] || 'application/octet-stream', 'cache-control': 'no-store'}, body: data};

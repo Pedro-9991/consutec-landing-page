@@ -16,6 +16,9 @@ async function openLanding({js = true} = {}) {
   await page.goto(ORIGIN + '/', {wait: 900});
   await page.eval(`document.querySelector('.bpo-desk').scrollIntoView({block: 'start', behavior: 'instant'})`);
   await sleep(1000);
+  assert.equal(await page.eval(`document.querySelector('.bpo-action').open`), false);
+  await page.clickEl('.bpo-open');
+  assert.equal(await page.eval(`document.querySelector('.bpo-action').open`), true);
   return page;
 }
 
@@ -92,7 +95,6 @@ async function openLanding({js = true} = {}) {
     const f = document.querySelector('.bpo-form');
     f.dataset.endpoint = '/__receptor-simulado';
     f.action = '/__receptor-simulado';
-    f.method = 'post';
     const set = (sel, v) => { const el = document.querySelector(sel); el.value = v; el.dispatchEvent(new Event(el.tagName === 'SELECT' ? 'change' : 'input', {bubbles: true})); };
     set('#bpo-nome', 'Maria Teste');
     set('#bpo-email', 'maria@exemplo.invalid');
@@ -111,9 +113,17 @@ async function openLanding({js = true} = {}) {
   await p.clickEl('.bpo-submit'); // tentativa duplicada
   await sleep(1700);
   assert.equal(site.state.records.length, 1, 'Envio em andamento deve impedir duplicação');
-  const okStatus = await p.eval(`({cls: document.querySelector('.bpo-status').className, nome: document.querySelector('#bpo-nome').value})`);
-  assert.ok(okStatus.cls.includes('is-success'));
+  const okStatus = await p.eval(`({
+    visible: !document.querySelector('.bpo-success').hidden,
+    focused: document.activeElement === document.querySelector('.bpo-success h3'),
+    nome: document.querySelector('#bpo-nome').value,
+  })`);
+  assert.ok(okStatus.visible && okStatus.focused);
   assert.equal(okStatus.nome, '', 'Campos limpos somente após 200 OK');
+  await p.clickEl('.bpo-return');
+  assert.equal(await p.eval('location.hash'), '#inicio');
+  assert.equal(await p.eval(`document.querySelector('.bpo-action').open`), false);
+  await p.clickEl('.bpo-open');
 
   // 3b. Rejeição 422 e limite 429: preservam os dados digitados.
   for (const mode of ['rejeita', 'limite']) {
@@ -149,33 +159,16 @@ async function openLanding({js = true} = {}) {
   await p.close();
 }
 
-// 4. Envio HTML nativo sem JavaScript (com endpoint configurado).
+// 4. Envio HTML nativo sem JS. O servidor de teste fornece somente o destino.
 {
-  const p = await openLanding({js: false});
   site.state.mode = 'ok';
   site.state.records.length = 0;
-  await p.send('Runtime.evaluate', {expression: `(() => {
-    const f = document.querySelector('.bpo-form');
-    f.action = '/__receptor-simulado';
-    f.method = 'post';
-    f.dataset.endpoint = '/__receptor-simulado';
-    document.querySelector('#bpo-nome').value = 'Sem JS Teste';
-    document.querySelector('#bpo-email').value = 'semjs@exemplo.invalid';
-    document.querySelector('#bpo-assunto').value = 'Outra dúvida sobre BPO';
-    document.querySelector('#bpo-duvida').value = 'Envio HTML direto.';
-  })()`});
-  // Em disableJs(true), Runtime.evaluate não executa; então servimos com endpoint via HTML injetado no site wrapper:
-  await p.close();
-}
-
-// 4b. Envio HTML nativo sem JS com action injetada na resposta HTTP simulada do teste.
-{
   const customSite = {
     state: site.state,
     handle(req) {
       const r = site.handle(req);
       if (req.url === '/' && r.status === 200) {
-        const html = r.body.toString('utf8').replace('class="bpo-form" data-endpoint=""', 'class="bpo-form" action="/__receptor-simulado" method="post" data-endpoint="/__receptor-simulado"');
+        const html = r.body.toString('utf8').replace('data-endpoint=""', 'action="/__receptor-simulado" data-endpoint="/__receptor-simulado"');
         return {...r, body: Buffer.from(html)};
       }
       return r;
@@ -186,6 +179,7 @@ async function openLanding({js = true} = {}) {
   await p.disableJs(true);
   await p.viewport(1440, 900);
   await p.goto(ORIGIN + '/', {wait: 500});
+  await p.clickEl('.bpo-open');
   await p.clickEl('#bpo-nome'); await p.type('Sem JS Teste');
   await p.clickEl('#bpo-email'); await p.type('semjs@exemplo.invalid');
   await p.clickEl('#bpo-assunto'); await p.key('ArrowDown'); await p.key('Enter');
