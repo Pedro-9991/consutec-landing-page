@@ -1,0 +1,49 @@
+.consulta-layout {
+  display: grid; grid-template-columns: minmax(0,.82fr) minmax(0,1.18fr);
+  align-items: start; gap: clamp(2rem,6vw,6rem); padding-block: clamp(2.4rem,6vw,6rem);
+}
+.consulta-intro h1 { font-size: clamp(2.65rem,5vw,5rem); line-height: 1.02; max-width: 11ch; }
+.consulta-intro > p:not(.kicker) { max-width: 41ch; margin-top: 1.3rem; }
+.consulta-direto { border-left: 2px solid var(--accent); padding-left: 1rem; font-size: .94rem; }
+.consulta-layout a { overflow-wrap: anywhere; }
+.consulta-sheet {
+  min-width: 0; background: white; border: 1px solid var(--line); border-top: 3px solid var(--ink);
+  padding: clamp(1.1rem,3.5vw,3rem); border-radius: .25rem .25rem .8rem .8rem;
+  box-shadow: 0 18px 60px -40px #26222266;
+}
+.consulta-form { position: relative; }
+.consulta-form fieldset { margin: 0 0 1.6rem; padding: 0 0 1.5rem; min-width: 0; border: 0; border-bottom: 1px solid var(--line); }
+.consulta-form legend { padding: 0; font: 500 clamp(1.45rem,2.5vw,2rem)/1.2 var(--serif); }
+.field { display: grid; gap: .35rem; align-content: start; margin-top: 1rem; min-width: 0; }
+.field-pair { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 1rem; }
+.field label { font-weight: 600; }
+.field label span, .field p, .field-meta, .consulta-actions p { font-size: .89rem; color: var(--muted); font-weight: 400; }
+.field :is(input,textarea,select) { width: 100%; min-height: 46px; padding: .7rem .8rem; font: inherit; color: var(--ink); background: #fff; border: 1px solid #aaa; border-radius: .35rem; }
+.field textarea { resize: vertical; }
+.field :is(input,textarea,select):focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
+.field [aria-invalid="true"] { border-color: var(--accent-ink); }
+.field-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem .75rem; }
+.field-error, .consulta-status.is-error { color: var(--accent-ink); font-size: .9rem; }
+.field-error:empty, .consulta-status:empty { display: none; }
+.consulta-actions { display: grid; justify-items: start; gap: .85rem; }
+.consulta-submit:disabled { opacity: .7; cursor: progress; }
+.hp-field { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); }
+.consulta-nojs { display: none; }
+.consulta-form:not(.is-ready):not([action]) :is(fieldset,.consulta-actions) { display: none; }
+.consulta-form:not(.is-ready):not([action]) .consulta-nojs { display: block; }
+.consulta-success { padding-block: 2rem; text-align: center; }
+.consulta-success h2 { font-size: clamp(1.8rem,4vw,3rem); }
+.consulta-success p { margin: 1rem 0 1.6rem; }
+.consulta-seal { display: block; width: 5rem; margin: 0 auto 1rem; }
+.motion-on .consulta-success:not([hidden]) .consulta-seal { animation: seal-in .35s ease-out both; }
+.motion-on .consulta-success:not([hidden]) .consulta-seal-check { stroke-dasharray: 1; animation: seal-check .3s .18s both; }
+@keyframes seal-in { from { opacity: 0; transform: scale(.75) rotate(-10deg); } }
+@keyframes seal-check { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@media (max-width: 780px) {
+  .consulta-layout { grid-template-columns: 1fr; }
+  .consulta-intro h1 { max-width: none; }
+}
+@media (max-width: 520px) {
+  .field-pair { grid-template-columns: 1fr; }
+  .consulta-submit { width: 100%; }
+}

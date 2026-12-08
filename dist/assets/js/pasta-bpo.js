@@ -116,7 +116,6 @@
     buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i===index)));
     close.disabled = index<0;
     status.textContent = index<0 ? 'Selecione um assunto para abrir a pasta.' : 'Folha ' + (index+1) + ' de 3 · ' + titles[index];
-    if (index >= 0) section.dispatchEvent(new CustomEvent('bpo:topic', {detail: {index, title: titles[index]}}));
     update();
   }
   function closeFolder() {
@@ -158,7 +157,7 @@
     status.textContent = 'Selecione um assunto para abrir a pasta.';
     close.addEventListener('click', closeFolder);
     section.addEventListener('keydown', event => {
-      if (event.key === 'Escape' && selected >= 0 && !event.target.closest('.bpo-action')) {
+      if (event.key === 'Escape' && selected >= 0) {
         event.preventDefault();
         closeFolder();
       }

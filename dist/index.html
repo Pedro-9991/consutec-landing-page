@@ -16,7 +16,6 @@
     <script src="assets/js/site.js" defer>
   </script>
   <script src="assets/js/pasta-bpo.js" defer></script>
-  <script src="assets/js/bpo-form.js" defer></script>
 </head>
 <body id="inicio">
   <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -34,7 +33,6 @@
   <main id="conteudo" tabindex="-1">
     <section class="hero" aria-labelledby="titulo">
       <div class="hero-scene">
-        <div class="light-mist" aria-hidden="true"></div>
         <div class="wrap hero-grid">
           <div class="hero-copy">
             <p class="kicker">Contabilidade e assessoria empresarial</p>
@@ -55,11 +53,6 @@
           </div>
         </div>
       </div>
-      <ul class="wrap hero-facts" aria-label="Destaques institucionais">
-        <li class="fact-white"><strong>Desde julho de 2008</strong><span>em Praia Grande.</span></li>
-        <li class="fact-red"><strong>Mais de 300 empresas</strong><span>atendidas na trajetória.</span></li>
-        <li class="fact-black"><strong>Presencial e online</strong><span>em todo o estado de São Paulo.</span></li>
-      </ul>
     </section>
     <section class="wrap section" id="servicos">
       <p class="kicker line">Nossos serviços</p>
@@ -166,71 +159,6 @@
           <li><span class="folder-option"><span class="folder-topic-name">Contas a receber</span><span class="folder-description">Confira as entradas previstas e acompanhe o que já foi recebido.</span></span></li>
           <li><span class="folder-option"><span class="folder-topic-name">Fluxo de caixa</span><span class="folder-description">Veja como entradas e saídas se distribuem ao longo do tempo.</span></span></li>
         </ul>
-        <details class="bpo-action" id="bpo-contato">
-          <summary class="bpo-open">
-            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="16" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>
-            <span>Consultar sobre BPO</span>
-            <span class="bpo-open-indicator" aria-hidden="true"></span>
-          </summary>
-          <div class="bpo-panel">
-            <div class="bpo-form-head">
-              <h3>Como podemos ajudar?</h3>
-              <p>A equipe da Consutec usará seu nome, e-mail e mensagem apenas para responder a este contato.</p>
-              <p class="bpo-alt-contact">Canal direto por e-mail: <a class="under bpo-mailto" href="mailto:consuteccontabilidade@hotmail.com?subject=Consulta%20sobre%20BPO%20Financeiro">consuteccontabilidade@hotmail.com</a></p>
-            </div>
-            <form class="bpo-form" method="post" data-endpoint="">
-              <input type="hidden" name="_subject" value="Consulta sobre BPO Financeiro — Consutec">
-              <input type="text" name="_gotcha" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
-              <div class="bpo-fields">
-                <div class="field">
-                  <label for="bpo-nome">Nome</label>
-                  <input id="bpo-nome" name="nome" type="text" autocomplete="name" required maxlength="80" aria-describedby="err-bpo-nome">
-                  <span class="field-error" id="err-bpo-nome" aria-live="polite"></span>
-                </div>
-                <div class="field">
-                  <label for="bpo-email">E-mail para retorno</label>
-                  <input id="bpo-email" name="email" type="email" autocomplete="email" required maxlength="120" aria-describedby="err-bpo-email">
-                  <span class="field-error" id="err-bpo-email" aria-live="polite"></span>
-                </div>
-                <div class="field field-full">
-                  <label for="bpo-assunto">Assunto</label>
-                  <select id="bpo-assunto" name="assunto" required aria-describedby="err-bpo-assunto">
-                    <option value="">Selecione um assunto</option>
-                    <option value="Contas a pagar">Contas a pagar</option>
-                    <option value="Contas a receber">Contas a receber</option>
-                    <option value="Fluxo de caixa">Fluxo de caixa</option>
-                    <option value="Implantação e acompanhamento do Conta Azul">Implantação e acompanhamento do Conta Azul</option>
-                    <option value="Outra dúvida sobre BPO">Outra dúvida sobre BPO</option>
-                  </select>
-                  <span class="field-error" id="err-bpo-assunto" aria-live="polite"></span>
-                </div>
-                <div class="field field-full">
-                  <label for="bpo-duvida">Dúvida <span class="label-opt">(opcional)</span></label>
-                  <textarea id="bpo-duvida" name="duvida" rows="3" maxlength="400" aria-describedby="bpo-duvida-ajuda err-bpo-duvida"></textarea>
-                  <div class="field-meta">
-                    <span class="field-help" id="bpo-duvida-ajuda">Até 400 caracteres. Evite enviar anexos, documentos ou dados financeiros.</span>
-                    <span class="field-count" aria-live="off">0 / 400</span>
-                  </div>
-                  <span class="field-error" id="err-bpo-duvida" aria-live="polite"></span>
-                </div>
-              </div>
-              <div class="bpo-submit-row">
-                <button class="btn solid bpo-submit" type="submit">Enviar dúvida sobre BPO</button>
-                <p class="bpo-status" role="status" aria-live="polite"></p>
-              </div>
-              <p class="bpo-nojs-note">Para enviar sem JavaScript enquanto o endpoint do formulário estiver em configuração, escreva diretamente para <a href="mailto:consuteccontabilidade@hotmail.com?subject=Consulta%20sobre%20BPO%20Financeiro">consuteccontabilidade@hotmail.com</a> ou fale pelo <a href="https://wa.me/5513991069017?text=Ol%C3%A1%21%20Gostaria%20de%20entender%20como%20funciona%20o%20BPO%20Financeiro.">WhatsApp</a>.</p>
-            </form>
-          </div>
-          <div class="bpo-success" hidden>
-            <svg class="bpo-seal" viewBox="0 0 96 96" aria-hidden="true">
-              <polygon fill="#cc211d" points="48,3 55.6,9.7 65.2,6.4 69.7,15.6 79.8,16.2 80.4,26.3 89.6,30.8 86.3,40.4 93,48 86.3,55.6 89.6,65.2 80.4,69.7 79.8,79.8 69.7,80.4 65.2,89.6 55.6,86.3 48,93 40.4,86.3 30.8,89.6 26.3,80.4 16.2,79.8 15.6,69.7 6.4,65.2 9.7,55.6 3,48 9.7,40.4 6.4,30.8 15.6,26.3 16.2,16.2 26.3,15.6 30.8,6.4 40.4,9.7"/>
-              <path class="bpo-seal-check" d="m29 48 12 12 24-24" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/>
-            </svg>
-            <h3 tabindex="-1">Mensagem recebida</h3>
-            <p>A equipe da Consutec responderá pelo e-mail informado.</p>
-            <a class="btn outline bpo-return" href="#inicio">Voltar ao início</a>
-          </div>
-        </details>
       </div>
     </section>
     <section class="wrap section about" id="escritorio">
@@ -249,6 +177,32 @@
         <details>
           <summary>Consultar limites de atendimento</summary>
           <p>O escritório não atende Lucro Real, indústrias, atacadistas ou empresas que necessitam de licenciamento junto à CETESB.</p>
+        </details>
+      </div>
+      <div class="office-deck">
+        <details class="office-card card-white">
+          <summary>
+            <span class="card-label">Nossa trajetória</span>
+            <svg class="card-drawing" viewBox="0 0 146 82" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M10 66h130M18 66V35l26-12 26 12v31M70 66V18l30-9 22 13v44M100 10v56M27 42h8m13 0h8m-29 9h8m13 0h8m-13 15V55m34-27 12-4m-12 14 12-4m-12 14 12-4"/></svg>
+            <span class="card-title">De perto, desde o começo</span><span class="card-toggle" aria-hidden="true"></span>
+          </summary>
+          <p>A Consutec começou em Praia Grande, em julho de 2008. Desde então, mais de 300 empresas passaram pelo escritório.</p>
+        </details>
+        <details class="office-card card-red">
+          <summary>
+            <span class="card-label">Nossa rotina</span>
+            <svg class="card-drawing" viewBox="0 0 146 82" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m18 47 51 19 58-29M18 56l51 19 58-29M18 37l51 19 58-29-51-17zM43 36l28 10m-14-19 29 10"/></svg>
+            <span class="card-title">Contabilidade no dia a dia</span><span class="card-toggle" aria-hidden="true"></span>
+          </summary>
+          <p>Uma admissão, uma nota fiscal ou uma mudança no contrato social trazem dúvidas diferentes. A equipe orienta o próximo passo em cada uma dessas rotinas.</p>
+        </details>
+        <details class="office-card card-black">
+          <summary>
+            <span class="card-label">Nosso atendimento</span>
+            <svg class="card-drawing" viewBox="0 0 146 82" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="21" y="18" width="80" height="43" rx="4"/><path d="M28 52h66m-36 9v9m-12 0h30"/><rect x="91" y="33" width="28" height="39" rx="4"/><path d="M100 64h9M35 43l12-9 11 4 17-12"/></svg>
+            <span class="card-title">Presença onde você está</span><span class="card-toggle" aria-hidden="true"></span>
+          </summary>
+          <p>Recebemos você no Boqueirão, em Praia Grande. Para quem está em outra cidade paulista, a conversa e o acompanhamento também podem acontecer online.</p>
         </details>
       </div>
     </section>
@@ -295,7 +249,6 @@
     </section>
     <section class="wrap section faq" id="duvidas">
       <div class="faq-intro">
-        <div class="light-mist" aria-hidden="true"></div>
         <p class="kicker line">Dúvidas frequentes</p>
         <h2>Antes de <em>conversar.</em>
         </h2>
@@ -329,6 +282,10 @@
             </li>
           </ul>
         </details>
+        <a class="consulta-link" id="bpo-contato" href="consulta.html">
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h4"/></svg>
+          <span>Consultar a equipe</span><span aria-hidden="true">↗</span>
+        </a>
       </div>
     </section>
     <section class="reviews section" aria-labelledby="reviews-heading">

@@ -52,7 +52,7 @@ for (const v of VIEWS) {
   await page.eval(`scrollTo({top: 0, behavior: 'instant'})`);
   await sleep(200);
   await page.shotEl(f('botoes'), '.hero-actions', 16);
-  await page.shotEl(f('fatos'), '.hero-facts', 8);
+  await page.shotEl(f('cartas'), '.office-deck', 8);
   // BPO: as três folhas, por ponteiro no desktop e toque no celular.
   await page.eval(`document.querySelector('.bpo-desk').scrollIntoView({block: 'start', behavior: 'instant'})`);
   await sleep(1200);
@@ -64,7 +64,7 @@ for (const v of VIEWS) {
     await sleep(900);
     await page.shotEl(f(`bpo-folha-${i + 1}`), '.bpo-desk');
   }
-  await page.shotEl(f('bpo-acao'), '.bpo-action', 16);
+  await page.shotEl(f('consulta'), '.consulta-link', 16);
   await scrollThrough(page);
   await page.shotEl(f('contato'), '.contact');
   await page.shotEl(f('rodape'), '.site-footer');
