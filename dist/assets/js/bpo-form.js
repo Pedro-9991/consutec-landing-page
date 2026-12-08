@@ -8,6 +8,8 @@
   const form = document.querySelector('.bpo-form');
   if (!form) return;
 
+  const disclosure = form.closest('details');
+  const success = disclosure.querySelector('.bpo-success');
   const nome = form.querySelector('#bpo-nome');
   const email = form.querySelector('#bpo-email');
   const assunto = form.querySelector('#bpo-assunto');
@@ -76,6 +78,13 @@
     status.textContent = text;
   }
 
+  success.querySelector('.bpo-return').addEventListener('click', () => {
+    disclosure.open = false;
+    disclosure.classList.remove('is-complete');
+    success.hidden = true;
+    document.querySelector('#titulo')?.focus({preventScroll: true});
+  });
+
   assunto.addEventListener('change', () => {
     userPickedSubject = Boolean(assunto.value);
     if (assunto.getAttribute('aria-invalid') === 'true') validateField(assunto);
@@ -117,7 +126,7 @@
     const endpoint = (form.dataset.endpoint || form.getAttribute('action') || '').trim();
     if (!endpoint) {
       syncMailto();
-      setStatus('pending', 'O envio pelo formulário aguarda a ativação do endpoint receptor. Use o link consuteccontabilidade@hotmail.com acima para enviar sua mensagem com os dados preenchidos.');
+      setStatus('pending', 'Use o link de e-mail acima para abrir a mensagem com os dados preenchidos.');
       return;
     }
 
@@ -138,13 +147,17 @@
       let payload = null;
       try { payload = await res.json(); } catch { /* resposta não JSON */ }
 
-      if (res.ok) {
+      if (res.ok && !payload?.errors && payload) {
         form.reset();
         userPickedSubject = false;
         updateCount();
         syncMailto();
         fields.forEach(f => setError(f, ''));
-        setStatus('success', 'Mensagem recebida. A equipe da Consutec responderá pelo e-mail informado.');
+        setStatus('', '');
+        success.hidden = false;
+        disclosure.open = true;
+        disclosure.classList.add('is-complete');
+        success.querySelector('h3').focus();
       } else if (res.status === 429) {
         setStatus('error', 'Muitas tentativas em sequência. Aguarde um instante e tente novamente, ou escreva para consuteccontabilidade@hotmail.com.');
       } else {
@@ -164,4 +177,6 @@
       submit.textContent = 'Enviar dúvida sobre BPO';
     }
   });
+  form.noValidate = true;
+  form.classList.add('is-ready');
 })();

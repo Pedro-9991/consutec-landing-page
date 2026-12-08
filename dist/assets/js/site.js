@@ -29,20 +29,27 @@ reduceQuery.addEventListener('change', applyMotion);
 
 // Animações decorativas só rodam enquanto o elemento está na tela.
 function watchInView(element, callback, options) {
-  if (!('IntersectionObserver' in window)) { callback(true); return; }
+  const show = visible => {
+    element.classList.toggle('in-view', visible);
+    callback?.(visible);
+  };
+  if (!('IntersectionObserver' in window)) { show(true); return; }
   new IntersectionObserver(([entry]) => {
-    element.classList.toggle('in-view', entry.isIntersecting);
-    callback(entry.isIntersecting);
+    show(entry.isIntersecting);
   }, options).observe(element);
 }
 
 // Cabeçalho fixo: a altura real alimenta --header-h, que o CSS usa em scroll-padding-top
 // para que as âncoras parem abaixo dele.
 const mast = document.querySelector('.mast');
-const syncHeaderHeight = () => root.style.setProperty('--header-h', mast.getBoundingClientRect().height + 'px');
-syncHeaderHeight();
-if ('ResizeObserver' in window) new ResizeObserver(syncHeaderHeight).observe(mast);
-else addEventListener('resize', syncHeaderHeight);
+if (mast) {
+  const syncHeaderHeight = () => root.style.setProperty('--header-h', mast.getBoundingClientRect().height + 'px');
+  syncHeaderHeight();
+  if ('ResizeObserver' in window) new ResizeObserver(syncHeaderHeight).observe(mast);
+  else addEventListener('resize', syncHeaderHeight);
+}
+
+document.querySelectorAll('.light-mist').forEach(mist => watchInView(mist));
 
 // Atualidades: os dois painéis continuam disponíveis por âncora sem JavaScript.
 const tablist = document.querySelector('.tabs');
@@ -114,8 +121,8 @@ if (mapButton && mapArea) {
   });
 }
 
-// Símbolo 3D: oscila sozinho como uma peça sobre a mesa de luz. O ponteiro, apenas
-// dentro do palco, faz a peça recuar e inclinar; ao sair, a oscilação retoma sem salto.
+// O ponteiro inclina o símbolo. No toque, o arraste horizontal gira a peça
+// enquanto a rolagem vertical continua sob controle do navegador.
 const stage = document.querySelector('.hero-stage');
 if (stage) {
   const canvas = stage.querySelector('canvas');
@@ -133,6 +140,7 @@ if (stage) {
   let tiltX = 0;
   let tiltY = 0;
   const pointer = {x: 0, y: 0, inside: false};
+  let touch = null;
   let draw = null;
   let requested = false;
   let visible = false;
@@ -164,7 +172,7 @@ if (stage) {
       BASE_YAW + AMPLITUDE * sway * (1 - .55 * hoverMix) + 15 * tiltX,
       BASE_PITCH + 1.6 * Math.sin(phase * .5) + 9 * tiltY,
       ZOOM * (1 - .055 * hoverMix),
-      tiltX,
+      limit(tiltX),
       tiltY,
     ];
     stage.style.setProperty('--sway', (sway * (1 - .55 * hoverMix) + tiltX * .6).toFixed(3));
@@ -177,25 +185,48 @@ if (stage) {
     requested = true;
     loadConsutecModel(canvas, renderer => {
       draw = renderer;
+      stage.classList.add('has-model');
       render();
       schedule();
     }, () => {
       draw = null;
+      stage.classList.remove('has-model');
+      releasePointer();
       canvas.style.visibility = 'hidden';
       poster.style.visibility = '';
     });
   }
 
+  const limit = value => Math.max(-1, Math.min(1, value));
+  sculpture.addEventListener('pointerdown', event => {
+    if (event.pointerType !== 'touch' || !event.isPrimary || !running()) return;
+    touch = {id: event.pointerId, x: event.clientX, y: event.clientY};
+    Object.assign(pointer, {x: 0, y: 0, inside: true});
+  });
   sculpture.addEventListener('pointermove', event => {
-    if (event.pointerType === 'touch') return;
     const box = sculpture.getBoundingClientRect();
-    pointer.x = Math.max(-1, Math.min(1, (event.clientX - box.left) / box.width * 2 - 1));
-    pointer.y = Math.max(-1, Math.min(1, (event.clientY - box.top) / box.height * 2 - 1));
+    if (event.pointerType === 'touch') {
+      if (touch?.id !== event.pointerId) return;
+      pointer.x = 1.8 * limit((event.clientX - touch.x) / (box.width * .35));
+      pointer.y = limit((event.clientY - touch.y) / (box.height * .5));
+    } else {
+      if (touch) return;
+      pointer.x = limit((event.clientX - box.left) / box.width * 2 - 1);
+      pointer.y = limit((event.clientY - box.top) / box.height * 2 - 1);
+    }
     pointer.inside = true;
   });
-  const leave = () => { pointer.inside = false; };
-  sculpture.addEventListener('pointerleave', leave);
-  sculpture.addEventListener('pointercancel', leave);
+  function releasePointer() {
+    touch = null;
+    pointer.inside = false;
+  }
+  const endTouch = event => { if (touch?.id === event.pointerId) releasePointer(); };
+  sculpture.addEventListener('pointerup', endTouch);
+  sculpture.addEventListener('lostpointercapture', endTouch);
+  sculpture.addEventListener('pointercancel', endTouch);
+  sculpture.addEventListener('pointerleave', event => {
+    if (event.pointerType !== 'touch' && !touch) releasePointer();
+  });
 
   watchInView(stage, isVisible => {
     visible = isVisible;
@@ -205,6 +236,7 @@ if (stage) {
   });
   motionListeners.push(allowed => {
     last = 0;
+    if (!allowed) releasePointer();
     if (allowed && visible) requestModel();
     schedule();
   });
@@ -224,7 +256,7 @@ if ('IntersectionObserver' in window) {
     'main > section:not(.hero) .kicker', 'main > section:not(.hero) h2', '.section-head > p', 'h3',
     '.service', '.bpo p:not(.kicker)', '.bpo-action', '.bpo-feature', '.about h2 + p', '.director',
     '.profiles', '.news .tabs', '.faq-list details', '.reviews-grid li', '.contact-buttons', '.channels li', '.address',
-    'footer .foot', '[data-reveal]',
+    '.article-body section > :is(h2, p, dl, ul, .article-note)', 'footer .foot', '[data-reveal]',
   ].join(',');
   const STEP = 70;          // ms entre vizinhos que entram juntos
   const MAX_STEPS = 3;      // no máximo 210 ms de espera

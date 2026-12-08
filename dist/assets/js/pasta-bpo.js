@@ -158,7 +158,7 @@
     status.textContent = 'Selecione um assunto para abrir a pasta.';
     close.addEventListener('click', closeFolder);
     section.addEventListener('keydown', event => {
-      if (event.key === 'Escape' && selected >= 0) {
+      if (event.key === 'Escape' && selected >= 0 && !event.target.closest('.bpo-action')) {
         event.preventDefault();
         closeFolder();
       }

@@ -2,6 +2,13 @@
 
 Registro de continuidade entre modelos (Claude, Codex ou outro). Fica na raiz, fora de `dist/`.
 
+## Polimento da landing · 8 de dezembro de 2026
+
+- Retomada a tipografia sem serifa dos links. O Instagram conserva o efeito no texto e no ícone sobre fundo branco, com contorno roxo de 2 px. Os três destaques ocupam um painel vertical único, e o C brilhante do rodapé foi otimizado para WebP.
+- A névoa diagonal cobre a área do título e do C na abertura e reaparece junto de “Antes de conversar”. No celular, o arraste horizontal gira o C e soltar o gesto devolve a oscilação. O artigo reaproveita a revelação da landing, com deslocamento de 7 px, desfoque de 1 px e transição de 320 ms.
+- O formulário do BPO abre em `details`. Quando o serviço aceita o envio, aparece a confirmação com selo vermelho e retorno à abertura. O e-mail direto permanece disponível enquanto o endpoint está pendente. A confirmação foi exercitada com o receptor local, sem enviar dados ao escritório.
+- Revisão de código das alterações e dos fluxos adjacentes. O formulário usa POST declarado no HTML, validação nativa sem JS quando há destino e validação inline com JS. Escape dentro do formulário preserva o foco. A entrada por rolagem transiciona apenas na revelação. O servidor de teste valida o caminho a partir do diretório servido.
+
 ## Acabamento para apresentação comercial · 7 de dezembro de 2026
 
 O roteiro vigente é [Acabamento da landing page](referencias/acabamento/PROMPT-OPUS.md). A branch de trabalho atual é `feat/acabamento-entrega`, criada a partir da `origin/main` atualizada (`eed1dfd`, após integração do PR #7). O histórico de CP0 a CP7 abaixo documenta a base anterior.
@@ -147,4 +154,4 @@ As frentes editoriais 5–7 e a pasta do CP4 compõem a base de acabamento. As d
 
 ## Próxima ação
 
-Revisão do proprietário sobre o novo PR na branch `feat/acabamento-entrega`, configuração do endpoint público do formulário BPO confirmado para `consuteccontabilidade@hotmail.com` com envio de teste identificado, conferência em Firefox/Safari/celular físico e aprovação editorial antes do merge na `main`.
+Configurar o endpoint público do formulário BPO associado a `consuteccontabilidade@hotmail.com` e confirmar o recebimento com um envio identificado. Conferir o gesto do C em celular físico e revisar o conteúdo editorial com a equipe.
