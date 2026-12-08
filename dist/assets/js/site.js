@@ -49,8 +49,6 @@ if (mast) {
   else addEventListener('resize', syncHeaderHeight);
 }
 
-document.querySelectorAll('.light-mist').forEach(mist => watchInView(mist));
-
 // Atualidades: os dois painéis continuam disponíveis por âncora sem JavaScript.
 const tablist = document.querySelector('.tabs');
 if (tablist) {
@@ -254,7 +252,7 @@ applyMotion();
 if ('IntersectionObserver' in window) {
   const SELECTORS = [
     'main > section:not(.hero) .kicker', 'main > section:not(.hero) h2', '.section-head > p', 'h3',
-    '.service', '.bpo p:not(.kicker)', '.bpo-action', '.bpo-feature', '.about h2 + p', '.director',
+    '.service', '.bpo p:not(.kicker)', '.bpo-feature', '.about h2 + p', '.director',
     '.profiles', '.news .tabs', '.faq-list details', '.reviews-grid li', '.contact-buttons', '.channels li', '.address',
     '.article-body section > :is(h2, p, dl, ul, .article-note)', 'footer .foot', '[data-reveal]',
   ].join(',');

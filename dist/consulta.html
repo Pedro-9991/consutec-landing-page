@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>Consultar a equipe | Consutec Contabilidade</title>
+  <meta name="description" content="Envie sua pergunta à equipe da Consutec sobre serviços contábeis, tributos, folha e gestão financeira.">
+  <link rel="icon" href="assets/marca/icone.png">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/css/consulta.css">
+  <script src="assets/js/site.js" defer></script>
+  <script src="assets/js/consulta.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+  <header class="article-header">
+    <div class="wrap">
+      <a href="index.html" aria-label="Consutec Contabilidade, início"><img src="assets/marca/assinatura-cabecalho.webp" width="540" height="255" alt="Consutec Contabilidade"></a>
+      <a class="under" href="index.html#duvidas">Voltar às dúvidas</a>
+    </div>
+  </header>
+  <main id="conteudo" class="wrap consulta-layout" tabindex="-1">
+    <div class="consulta-intro">
+      <p class="kicker">Consulta ao escritório</p>
+      <h1>Qual é a <em>sua dúvida?</em></h1>
+      <p>Conte em que ponto você está. Pode ser o primeiro passo para abrir uma empresa ou uma questão da rotina de quem já empreende.</p>
+      <p class="consulta-direto">Prefere escrever diretamente?<br><a href="mailto:consuteccontabilidade@hotmail.com">consuteccontabilidade@hotmail.com</a></p>
+    </div>
+    <div class="consulta-sheet">
+      <form class="consulta-form" method="post" data-endpoint="">
+        <input type="hidden" name="_subject" value="Consulta ao escritório — Consutec">
+        <input type="text" name="_gotcha" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <fieldset>
+          <legend>Sobre a consulta</legend>
+          <div class="field">
+            <label for="consulta-assunto">Assunto</label>
+            <select id="consulta-assunto" name="assunto" required aria-describedby="err-consulta-assunto">
+              <option value="">Escolha um serviço</option>
+              <option data-hint="Você vai abrir uma empresa ou alterar um cadastro existente?">Abertura e regularização</option>
+              <option data-hint="Qual imposto ou obrigação você quer entender?">Contabilidade e tributos</option>
+              <option data-hint="Sua dúvida envolve contratação, folha ou férias?">Departamento pessoal</option>
+              <option data-hint="Você precisa organizar pagamentos, recebimentos ou o fluxo de caixa?">BPO e gestão financeira</option>
+              <option data-hint="O certificado é para emissão ou renovação?">Certificado digital</option>
+              <option data-hint="Sobre qual etapa da declaração você gostaria de conversar?">Imposto de Renda</option>
+              <option>Outro assunto</option>
+            </select>
+            <span class="field-error" id="err-consulta-assunto" aria-live="polite"></span>
+          </div>
+          <div class="field">
+            <label for="consulta-duvida">Sua pergunta</label>
+            <p id="consulta-dica" aria-live="polite">Descreva o que gostaria de resolver com a equipe.</p>
+            <textarea id="consulta-duvida" name="duvida" required maxlength="800" rows="4" aria-describedby="consulta-dica consulta-ajuda err-consulta-duvida"></textarea>
+            <div class="field-meta"><span id="consulta-ajuda">Evite incluir documentos ou dados financeiros.</span><span class="field-count">0 / 800</span></div>
+            <span class="field-error" id="err-consulta-duvida" aria-live="polite"></span>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Dados para retorno</legend>
+          <div class="field-pair">
+            <div class="field">
+              <label for="consulta-nome">Seu nome</label>
+              <input id="consulta-nome" name="nome" autocomplete="name" required minlength="2" maxlength="80" aria-describedby="err-consulta-nome">
+              <span class="field-error" id="err-consulta-nome" aria-live="polite"></span>
+            </div>
+            <div class="field">
+              <label for="consulta-email">E-mail</label>
+              <input id="consulta-email" name="email" type="email" autocomplete="email" required maxlength="120" aria-describedby="err-consulta-email">
+              <span class="field-error" id="err-consulta-email" aria-live="polite"></span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="consulta-empresa">Empresa <span>(opcional)</span></label>
+            <input id="consulta-empresa" name="empresa" autocomplete="organization" maxlength="100">
+          </div>
+        </fieldset>
+        <div class="consulta-actions">
+          <p>A Consutec usará esses dados para responder à sua consulta.</p>
+          <button type="submit" class="btn solid consulta-submit">Enviar consulta</button>
+          <p class="consulta-status" role="status"></p>
+          <a class="under consulta-mailto" href="mailto:consuteccontabilidade@hotmail.com" hidden>Abrir consulta no meu e-mail ↗</a>
+        </div>
+        <p class="consulta-nojs">Envie sua pergunta diretamente para <a href="mailto:consuteccontabilidade@hotmail.com">consuteccontabilidade@hotmail.com</a>.</p>
+      </form>
+      <div class="consulta-success" hidden>
+        <svg class="consulta-seal" viewBox="0 0 96 96" aria-hidden="true">
+              <polygon fill="#cc211d" points="48,3 55.6,9.7 65.2,6.4 69.7,15.6 79.8,16.2 80.4,26.3 89.6,30.8 86.3,40.4 93,48 86.3,55.6 89.6,65.2 80.4,69.7 79.8,79.8 69.7,80.4 65.2,89.6 55.6,86.3 48,93 40.4,86.3 30.8,89.6 26.3,80.4 16.2,79.8 15.6,69.7 6.4,65.2 9.7,55.6 3,48 9.7,40.4 6.4,30.8 15.6,26.3 16.2,16.2 26.3,15.6 30.8,6.4 40.4,9.7"/>
+              <path class="consulta-seal-check" d="m29 48 12 12 24-24" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/>
+            </svg>
+        <h2 tabindex="-1">Consulta recebida</h2>
+        <p>A equipe da Consutec responderá pelo e-mail informado.</p>
+        <a class="btn outline consulta-return" href="index.html#duvidas">Voltar à página inicial</a>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

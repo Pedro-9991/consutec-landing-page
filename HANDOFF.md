@@ -2,6 +2,12 @@
 
 Registro de continuidade entre modelos (Claude, Codex ou outro). Fica na raiz, fora de `dist/`.
 
+## Consulta e cartas do escritório · 8 de dezembro de 2026
+
+O botão abaixo de “Dúvidas frequentes” abre `dist/consulta.html`. A consulta cobre todo o catálogo. A pasta do BPO volta a tratar apenas das rotinas financeiras. O fluxo de envio direto aguarda o endpoint e o teste de recebimento com o escritório. Até lá, o visitante pode revisar e enviar a mensagem pelo próprio aplicativo de e-mail.
+
+As cartas de trajetória, rotina e atendimento ficam em “O escritório” e abrem com teclado ou toque mesmo sem JavaScript. A abertura conserva um halo discreto atrás do C. Para retomar a revisão, rode `node ferramentas/verificar.mjs` e `node ferramentas/testar-formulario.mjs`.
+
 ## Polimento da landing · 8 de dezembro de 2026
 
 - Retomada a tipografia sem serifa dos links. O Instagram conserva o efeito no texto e no ícone sobre fundo branco, com contorno roxo de 2 px. Os três destaques ocupam um painel vertical único, e o C brilhante do rodapé foi otimizado para WebP.

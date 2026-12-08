@@ -9,6 +9,7 @@ O [roteiro de acabamento](referencias/acabamento/PROMPT-OPUS.md) reúne as solic
 Abra `dist/index.html` no navegador ou sirva `dist/` em um servidor estático. Para testar localmente com Python, use `python -m http.server 8000 --directory dist` e abra `http://localhost:8000`. O projeto não requer instalação de pacotes nem compilação.
 
 - `dist/index.html` contém o catálogo, os canais de contato, as avaliações e as chamadas de Atualidades.
+- `dist/consulta.html` abre pelo botão abaixo das dúvidas frequentes. O visitante escolhe o serviço, descreve a pergunta e informa o contato para retorno. Para habilitar o envio direto, configure o atributo `action` do formulário com o endpoint público confirmado pelo escritório. Enquanto isso, o visitante pode concluir o envio no aplicativo de e-mail.
 - `dist/atualidades/reforma-tributaria.html` contém o artigo editorial, com índice, cronograma e retorno à landing.
 - `dist/assets/css/site.css` define cores, espaçamento, tipografia e pontos de quebra.
 - `dist/assets/js/site.js` controla menu móvel, abas de atualidades, entradas por rolagem, giro do símbolo e abertura opcional do mapa.

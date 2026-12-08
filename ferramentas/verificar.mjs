@@ -40,8 +40,7 @@ async function checkPage(url, width, height, {mobile = width < 700, useServe = t
     });
     const footNav = [...document.querySelectorAll('.footer-nav a')].map(a => ({text: a.textContent.trim(), href: a.getAttribute('href')}));
     const footEndBorder = getComputedStyle(document.querySelector('.foot-end')).borderTopWidth;
-    const facts = [...document.querySelectorAll('.hero-facts li')].map(li => li.innerText.trim());
-    return {overflow, headerLinks, navLeftovers, brokenImgs, logoRatios, footNav, footEndBorder, facts};
+    return {overflow, headerLinks, navLeftovers, brokenImgs, logoRatios, footNav, footEndBorder};
   })()`);
   const errs = page.console.filter(c => c.startsWith('exception:') || c.startsWith('error:'));
   const external = page.external.slice();
@@ -68,6 +67,35 @@ for (const r of results) {
   }
 }
 assert.equal(site.state.requests.some(r => r.includes('.glb')), false, 'GLB não pode ser baixado pela página');
+
+// Cartas sem JavaScript, ativação por teclado e toque, e consulta a partir das dúvidas.
+for (const mobile of [false, true]) {
+  const p = await browser.newPage();
+  await p.serve(ORIGIN, site);
+  await p.viewport(mobile ? 375 : 1440, 900, {mobile});
+  await p.disableJs(true);
+  await p.goto(ORIGIN + '/consutec-landing-page/');
+  assert.equal(await p.eval("document.querySelectorAll('#escritorio .office-card').length"), 3);
+  for (const selector of ['.card-white', '.card-red', '.card-black']) {
+    const summary = selector + ' summary';
+    await p.eval("document.querySelector('" + summary + "').scrollIntoView({block:'center'})");
+    if (mobile) {
+      const b = await p.box(summary);
+      await p.tap(b.vx + b.width / 2, b.vy + b.height / 2);
+    } else {
+      await p.eval("document.querySelector('" + summary + "').focus()");
+      await p.key('Enter');
+    }
+    assert.equal(await p.eval("document.querySelector('" + selector + "').open"), true);
+  }
+  await p.clickEl('#duvidas .consulta-link');
+  await sleep(300);
+  assert.equal(await p.eval('location.pathname'), '/consutec-landing-page/consulta.html');
+  await p.clickEl('.article-header .under');
+  await sleep(300);
+  assert.equal(await p.eval('location.hash'), '#duvidas');
+  await p.close();
+}
 
 // Ida e volta ao artigo + acesso direto a #jornada
 {
