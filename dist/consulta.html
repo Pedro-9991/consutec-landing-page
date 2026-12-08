@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>Consultar a equipe | Consutec Contabilidade</title>
+  <title>Tire suas dúvidas | Consutec Contabilidade</title>
   <meta name="description" content="Envie sua pergunta à equipe da Consutec sobre serviços contábeis, tributos, folha e gestão financeira.">
   <link rel="icon" href="assets/marca/icone.png">
   <link rel="stylesheet" href="assets/css/site.css">
   <link rel="stylesheet" href="assets/css/consulta.css">
-  <script src="assets/js/site.js" defer></script>
   <script src="assets/js/consulta.js" defer></script>
+  <script src="assets/js/site.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#conteudo">Pular para o conteúdo</a>
@@ -22,17 +22,17 @@
   </header>
   <main id="conteudo" class="wrap consulta-layout" tabindex="-1">
     <div class="consulta-intro">
-      <p class="kicker">Consulta ao escritório</p>
+      <p class="kicker">Formulário de dúvidas</p>
       <h1>Qual é a <em>sua dúvida?</em></h1>
-      <p>Conte em que ponto você está. Pode ser o primeiro passo para abrir uma empresa ou uma questão da rotina de quem já empreende.</p>
-      <p class="consulta-direto">Prefere escrever diretamente?<br><a href="mailto:consuteccontabilidade@hotmail.com">consuteccontabilidade@hotmail.com</a></p>
+      <p data-reveal>Conte em que ponto você está. Pode ser o primeiro passo para abrir uma empresa ou uma questão da rotina de quem já empreende.</p>
+      <p class="consulta-direto" data-reveal>Prefere escrever diretamente?<br><a href="mailto:consuteccontabilidade@hotmail.com">consuteccontabilidade@hotmail.com</a></p>
     </div>
     <div class="consulta-sheet">
       <form class="consulta-form" method="post" data-endpoint="">
-        <input type="hidden" name="_subject" value="Consulta ao escritório — Consutec">
+        <input type="hidden" name="_subject" value="Dúvida ao escritório — Consutec">
         <input type="text" name="_gotcha" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <fieldset>
-          <legend>Sobre a consulta</legend>
+        <fieldset data-reveal>
+          <legend>Sobre sua dúvida</legend>
           <div class="field">
             <label for="consulta-assunto">Assunto</label>
             <select id="consulta-assunto" name="assunto" required aria-describedby="err-consulta-assunto">
@@ -55,7 +55,7 @@
             <span class="field-error" id="err-consulta-duvida" aria-live="polite"></span>
           </div>
         </fieldset>
-        <fieldset>
+        <fieldset data-reveal>
           <legend>Dados para retorno</legend>
           <div class="field-pair">
             <div class="field">
@@ -74,11 +74,11 @@
             <input id="consulta-empresa" name="empresa" autocomplete="organization" maxlength="100">
           </div>
         </fieldset>
-        <div class="consulta-actions">
-          <p>A Consutec usará esses dados para responder à sua consulta.</p>
-          <button type="submit" class="btn solid consulta-submit">Enviar consulta</button>
+        <div class="consulta-actions" data-reveal>
+          <p>A Consutec usará esses dados para responder à sua dúvida.</p>
+          <button type="submit" class="btn solid consulta-submit">Enviar dúvida</button>
           <p class="consulta-status" role="status"></p>
-          <a class="under consulta-mailto" href="mailto:consuteccontabilidade@hotmail.com" hidden>Abrir consulta no meu e-mail ↗</a>
+          <a class="under consulta-mailto" href="mailto:consuteccontabilidade@hotmail.com" hidden>Abrir dúvida no meu e-mail ↗</a>
         </div>
         <p class="consulta-nojs">Envie sua pergunta diretamente para <a href="mailto:consuteccontabilidade@hotmail.com">consuteccontabilidade@hotmail.com</a>.</p>
       </form>
@@ -87,7 +87,7 @@
               <polygon fill="#cc211d" points="48,3 55.6,9.7 65.2,6.4 69.7,15.6 79.8,16.2 80.4,26.3 89.6,30.8 86.3,40.4 93,48 86.3,55.6 89.6,65.2 80.4,69.7 79.8,79.8 69.7,80.4 65.2,89.6 55.6,86.3 48,93 40.4,86.3 30.8,89.6 26.3,80.4 16.2,79.8 15.6,69.7 6.4,65.2 9.7,55.6 3,48 9.7,40.4 6.4,30.8 15.6,26.3 16.2,16.2 26.3,15.6 30.8,6.4 40.4,9.7"/>
               <path class="consulta-seal-check" d="m29 48 12 12 24-24" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/>
             </svg>
-        <h2 tabindex="-1">Consulta recebida</h2>
+        <h2 tabindex="-1">Dúvida recebida</h2>
         <p>A equipe da Consutec responderá pelo e-mail informado.</p>
         <a class="btn outline consulta-return" href="index.html#duvidas">Voltar à página inicial</a>
       </div>

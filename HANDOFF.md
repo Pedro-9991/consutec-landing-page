@@ -4,6 +4,8 @@ Registro de continuidade entre modelos (Claude, Codex ou outro). Fica na raiz, f
 
 ## Consulta e cartas do escritório · 8 de dezembro de 2026
 
+Acabamento autorizado diretamente na main. A interface usa “dúvidas”, com revelação suave por rolagem, linha superior vermelha com brilho discreto e selo animado sobre branco após envio confirmado. O endpoint e o teste de recebimento real continuam pendentes.
+
 O botão abaixo de “Dúvidas frequentes” abre `dist/consulta.html`. A consulta cobre todo o catálogo. A pasta do BPO volta a tratar apenas das rotinas financeiras. O fluxo de envio direto aguarda o endpoint e o teste de recebimento com o escritório. Até lá, o visitante pode revisar e enviar a mensagem pelo próprio aplicativo de e-mail.
 
 As cartas de trajetória, rotina e atendimento ficam em “O escritório” e abrem com teclado ou toque mesmo sem JavaScript. A abertura conserva um halo discreto atrás do C. Para retomar a revisão, rode `node ferramentas/verificar.mjs` e `node ferramentas/testar-formulario.mjs`.

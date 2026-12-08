@@ -12,12 +12,12 @@
   const emailLink = form.querySelector('.consulta-mailto');
   const success = document.querySelector('.consulta-success');
   const endpoint = (form.dataset.endpoint || form.getAttribute('action') || '').trim();
-  const submitLabel = endpoint ? 'Enviar consulta' : 'Preparar consulta por e-mail';
+  const submitLabel = endpoint ? 'Enviar dúvida' : 'Preparar dúvida por e-mail';
   let sending = false;
 
   function errorFor(field) {
     if (!field.value.trim()) {
-      return {assunto: 'Escolha o assunto da consulta.', duvida: 'Escreva sua pergunta.', nome: 'Informe seu nome.', email: 'Informe um e-mail para retorno.'}[field.name];
+      return {assunto: 'Escolha o assunto da dúvida.', duvida: 'Escreva sua pergunta.', nome: 'Informe seu nome.', email: 'Informe um e-mail para retorno.'}[field.name];
     }
     if (field === nome && field.value.trim().length < 2) return 'Informe seu nome com pelo menos dois caracteres.';
     if (field.validity.typeMismatch) return 'Confira o endereço de e-mail.';
@@ -45,7 +45,7 @@
     const body = ['Assunto: ' + assunto.value, duvida.value.trim(), 'Nome: ' + nome.value.trim(),
       'E-mail para retorno: ' + email.value.trim()];
     if (empresa.value.trim()) body.push('Empresa: ' + empresa.value.trim());
-    emailLink.href = 'mailto:consuteccontabilidade@hotmail.com?subject=' + encodeURIComponent('Consulta — ' + assunto.value)
+    emailLink.href = 'mailto:consuteccontabilidade@hotmail.com?subject=' + encodeURIComponent('Dúvida — ' + assunto.value)
       + '&body=' + encodeURIComponent(body.join('\n\n'));
     emailLink.hidden = false;
   }
@@ -71,7 +71,7 @@
     }
     if (!endpoint) {
       offerEmail();
-      showStatus('Sua consulta está pronta. Abra o e-mail e confirme o envio no seu aplicativo.');
+      showStatus('Sua dúvida está pronta. Abra o e-mail e confirme o envio no seu aplicativo.');
       emailLink.focus();
       return;
     }
@@ -83,7 +83,7 @@
     submit.textContent = 'Enviando…';
     form.setAttribute('aria-busy', 'true');
     emailLink.hidden = true;
-    showStatus('Enviando sua consulta…');
+    showStatus('Enviando sua dúvida…');
     try {
       const response = await fetch(endpoint, {method: 'POST', headers: {Accept: 'application/json'}, body});
       const result = await response.json().catch(() => null);
@@ -98,7 +98,7 @@
       success.querySelector('h2').focus();
     } catch (error) {
       offerEmail();
-      showStatus(error instanceof TypeError ? 'Falha na conexão. Sua consulta foi preservada para nova tentativa.' : error.message, true);
+      showStatus(error instanceof TypeError ? 'Falha na conexão. Sua dúvida foi preservada para nova tentativa.' : error.message, true);
     } finally {
       for (const group of groups) group.disabled = false;
       form.removeAttribute('aria-busy');
